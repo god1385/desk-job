@@ -1,0 +1,83 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e4b02d3f5c95e7b0d2f6a9c3e5b7d81, type: 3}
+  m_Name: test_cheating
+  m_EditorClassIdentifier: Desk.Core.Conflict.ConflictDefinition, Assembly-CSharp
+  id: test_cheating
+  title: "\u0421\u043F\u0438\u0441\u044B\u0432\u0430\u043D\u0438\u0435 \u043D\u0430
+    \u0441\u0430\u043C\u043E\u0441\u0442\u043E\u044F\u0442\u0435\u043B\u044C\u043D\u043E\u0439"
+  location: {fileID: 11400000, guid: a2d3f5c95e7b0d2f6a9c3e5b7d8191c2, type: 2}
+  illustration: {fileID: 0}
+  sfx: {fileID: 0}
+  description: "\u0423\u0447\u0435\u043D\u0438\u043A \u043F\u044B\u0442\u0430\u0435\u0442\u0441\u044F
+    \u0441\u043F\u0438\u0441\u0430\u0442\u044C \u0443 \u0441\u043E\u0441\u0435\u0434\u0430
+    \u0432\u043E \u0432\u0440\u0435\u043C\u044F \u0441\u0430\u043C\u043E\u0441\u0442\u043E\u044F\u0442\u0435\u043B\u044C\u043D\u043E\u0439
+    \u0440\u0430\u0431\u043E\u0442\u044B."
+  urgency: 1
+  isOneShot: 1
+  choices:
+  - label: "\u0417\u0430\u0431\u0440\u0430\u0442\u044C \u0440\u0430\u0431\u043E\u0442\u0443"
+    requiresParticipant: 0
+    participantType: 0
+    requiredRating: 2
+    consequences:
+    - target: 0
+      value: -2
+    - target: 2
+      value: 1
+    failureConsequences: []
+    neutralConsequences: []
+    successConsequences: []
+  - label: "\u041F\u043E\u0437\u0432\u0430\u0442\u044C \u043A\u043E\u043B\u043B\u0435\u0433\u0443"
+    requiresParticipant: 1
+    participantType: 2
+    requiredRating: 2
+    consequences: []
+    failureConsequences:
+    - target: 0
+      value: 1
+    - target: 2
+      value: -2
+    neutralConsequences:
+    - target: 0
+      value: 1
+    - target: 2
+      value: 1
+    successConsequences:
+    - target: 0
+      value: 2
+    - target: 2
+      value: 2
+  - label: "\u0421\u0434\u0435\u043B\u0430\u0442\u044C \u043F\u0440\u0435\u0434\u0443\u043F\u0440\u0435\u0436\u0434\u0435\u043D\u0438\u0435"
+    requiresParticipant: 0
+    participantType: 0
+    requiredRating: 2
+    consequences:
+    - target: 0
+      value: -1
+    - target: 3
+      value: -1
+    failureConsequences: []
+    neutralConsequences: []
+    successConsequences: []
+  spawn:
+    useAppearanceConditions: 1
+    days: 21
+    timeFrom:
+      hour: 9
+      minute: 0
+    timeTo:
+      hour: 12
+      minute: 30
+    weight: 2
+    useConditionAppearChance: 0
+    cycleAppearChance: 0.5

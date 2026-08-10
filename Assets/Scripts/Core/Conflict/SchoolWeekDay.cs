@@ -1,0 +1,16 @@
+using System;
+
+namespace Desk.Core.Conflict
+{
+    [Flags]
+    public enum SchoolWeekDay
+    {
+        None = 0,
+        Monday = 1 << 0,
+        Tuesday = 1 << 1,
+        Wednesday = 1 << 2,
+        Thursday = 1 << 3,
+        Friday = 1 << 4,
+        AllWeekdays = Monday | Tuesday | Wednesday | Thursday | Friday
+    }
+}
