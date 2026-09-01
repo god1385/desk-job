@@ -11,6 +11,8 @@ namespace Desk.Core.Conflict
         Wednesday = 1 << 2,
         Thursday = 1 << 3,
         Friday = 1 << 4,
+        Saturday = 1 << 5,
+        Sunday = 1 << 6,
         AllWeekdays = Monday | Tuesday | Wednesday | Thursday | Friday
     }
 }

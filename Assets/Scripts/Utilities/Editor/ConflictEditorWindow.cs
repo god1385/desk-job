@@ -111,7 +111,7 @@ namespace Desk.Utilities.Editor
 
                 DrawIdentityAndPresentation();
                 EditorGUILayout.Space(8);
-                DrawChoices();
+                DrawPanelContent();
                 EditorGUILayout.Space(8);
                 DrawSpawnBlock();
                 EditorGUILayout.Space(8);
@@ -131,6 +131,9 @@ namespace Desk.Utilities.Editor
         {
             EditorGUILayout.PropertyField(_serialized.FindProperty("id"));
             EditorGUILayout.PropertyField(_serialized.FindProperty("title"));
+            EditorGUILayout.PropertyField(
+                _serialized.FindProperty("panelType"),
+                new GUIContent("Conflict Panel Type", "Standard = кнопки ответов; Participant = выбор персонажа."));
             EditorGUILayout.PropertyField(_serialized.FindProperty("urgency"));
             EditorGUILayout.PropertyField(
                 _serialized.FindProperty("isOneShot"),
@@ -147,10 +150,21 @@ namespace Desk.Utilities.Editor
             }
         }
 
-        private void DrawChoices()
+        private void DrawPanelContent()
+        {
+            var panelType = (ConflictPanelType)_serialized.FindProperty("panelType").enumValueIndex;
+
+            if (panelType == ConflictPanelType.Participant)
+                DrawParticipantPanelFields();
+            else
+                DrawStandardChoices();
+        }
+
+        private void DrawStandardChoices()
         {
             var choices = _serialized.FindProperty("choices");
-            EditorGUILayout.LabelField("Choices", EditorStyles.boldLabel);
+            EditorGUILayout.LabelField("Standard Panel — Choices", EditorStyles.boldLabel);
+            EditorGUILayout.HelpBox("Картинка + описание + список кнопок ответов.", MessageType.None);
 
             for (var i = 0; i < choices.arraySize; i++)
             {
@@ -172,42 +186,7 @@ namespace Desk.Utilities.Editor
                     }
 
                     EditorGUILayout.PropertyField(choice.FindPropertyRelative("label"));
-                    var requires = choice.FindPropertyRelative("requiresParticipant");
-                    EditorGUILayout.PropertyField(requires, new GUIContent("Requires Participant"));
-
-                    if (requires.boolValue)
-                    {
-                        EditorGUILayout.PropertyField(
-                            choice.FindPropertyRelative("participantType"),
-                            new GUIContent("Participant Type"));
-
-                        EditorGUILayout.PropertyField(
-                            choice.FindPropertyRelative("requiredRating"),
-                            new GUIContent(
-                                "Required Rating",
-                                "1–3. Ниже = негативный исход, равно = нейтральный, выше = успешный."));
-
-                        EditorGUILayout.HelpBox(
-                            "Рейтинг участника ниже требуемого → Failure, равен → Neutral, выше → Success.",
-                            MessageType.None);
-
-                        EditorGUILayout.PropertyField(
-                            choice.FindPropertyRelative("failureConsequences"),
-                            new GUIContent("Failure Consequences (rating < required)"),
-                            true);
-                        EditorGUILayout.PropertyField(
-                            choice.FindPropertyRelative("neutralConsequences"),
-                            new GUIContent("Neutral Consequences (rating = required)"),
-                            true);
-                        EditorGUILayout.PropertyField(
-                            choice.FindPropertyRelative("successConsequences"),
-                            new GUIContent("Success Consequences (rating > required)"),
-                            true);
-                    }
-                    else
-                    {
-                        EditorGUILayout.PropertyField(choice.FindPropertyRelative("consequences"), true);
-                    }
+                    EditorGUILayout.PropertyField(choice.FindPropertyRelative("consequences"), true);
                 }
             }
 
@@ -216,14 +195,35 @@ namespace Desk.Utilities.Editor
                 choices.arraySize++;
                 var added = choices.GetArrayElementAtIndex(choices.arraySize - 1);
                 added.FindPropertyRelative("label").stringValue = "New choice";
-                added.FindPropertyRelative("requiresParticipant").boolValue = false;
-                added.FindPropertyRelative("participantType").enumValueIndex = (int)ConflictParticipantType.None;
-                added.FindPropertyRelative("requiredRating").enumValueIndex = 1;
                 added.FindPropertyRelative("consequences").arraySize = 0;
-                added.FindPropertyRelative("failureConsequences").arraySize = 0;
-                added.FindPropertyRelative("neutralConsequences").arraySize = 0;
-                added.FindPropertyRelative("successConsequences").arraySize = 0;
             }
+        }
+
+        private void DrawParticipantPanelFields()
+        {
+            EditorGUILayout.LabelField("Participant Panel", EditorStyles.boldLabel);
+            EditorGUILayout.HelpBox(
+                "Картинка + описание + карточки персонажей (HorizontalLayout). Рейтинг ниже required → Failure, равен → Neutral, выше → Success.",
+                MessageType.Info);
+
+            EditorGUILayout.PropertyField(
+                _serialized.FindProperty("participantType"),
+                new GUIContent("Participant Filter", "Student или Colleague — кто попадёт на карточки."));
+            EditorGUILayout.PropertyField(
+                _serialized.FindProperty("requiredRating"),
+                new GUIContent("Required Rating"));
+            EditorGUILayout.PropertyField(
+                _serialized.FindProperty("failureConsequences"),
+                new GUIContent("Failure Consequences (rating < required)"),
+                true);
+            EditorGUILayout.PropertyField(
+                _serialized.FindProperty("neutralConsequences"),
+                new GUIContent("Neutral Consequences (rating = required)"),
+                true);
+            EditorGUILayout.PropertyField(
+                _serialized.FindProperty("successConsequences"),
+                new GUIContent("Success Consequences (rating > required)"),
+                true);
         }
 
         private void DrawSpawnBlock()
@@ -341,6 +341,7 @@ namespace Desk.Utilities.Editor
                         : "—";
 
                     EditorGUILayout.LabelField(_selected.Title, EditorStyles.boldLabel);
+                    EditorGUILayout.LabelField($"Panel: {_selected.PanelType}");
                     EditorGUILayout.LabelField($"Location: {locationName}");
                     EditorGUILayout.LabelField($"Urgency: {_selected.Urgency} ({_selected.ReactionSeconds:0}s)");
                     EditorGUILayout.LabelField(_selected.IsOneShot ? "One-shot: yes" : "One-shot: no");
@@ -348,22 +349,34 @@ namespace Desk.Utilities.Editor
                     EditorGUILayout.LabelField("Description", EditorStyles.miniBoldLabel);
                     EditorGUILayout.LabelField(_selected.Description, EditorStyles.wordWrappedLabel);
                     EditorGUILayout.Space(8);
-                    EditorGUILayout.LabelField("Actions", EditorStyles.miniBoldLabel);
 
-                    for (var i = 0; i < _selected.Choices.Count; i++)
+                    if (_selected.PanelType == ConflictPanelType.Participant)
                     {
-                        var choice = _selected.Choices[i];
-                        var pressed = GUILayout.Toggle(_previewChoiceIndex == i, choice.Label, "Button");
-                        if (pressed)
-                            _previewChoiceIndex = i;
-
-                        EditorGUILayout.LabelField(FormatConsequences(choice), EditorStyles.miniLabel);
-
-                        if (choice.RequiresParticipant)
+                        EditorGUILayout.LabelField("Participant Panel", EditorStyles.miniBoldLabel);
+                        EditorGUILayout.LabelField(
+                            $"Filter: {_selected.ParticipantType}, required {_selected.RequiredRating}",
+                            EditorStyles.miniLabel);
+                        EditorGUILayout.LabelField(
+                            $"Fail: {FormatDeltaList(_selected.FailureConsequences)}",
+                            EditorStyles.miniLabel);
+                        EditorGUILayout.LabelField(
+                            $"Neutral: {FormatDeltaList(_selected.NeutralConsequences)}",
+                            EditorStyles.miniLabel);
+                        EditorGUILayout.LabelField(
+                            $"Success: {FormatDeltaList(_selected.SuccessConsequences)}",
+                            EditorStyles.miniLabel);
+                    }
+                    else
+                    {
+                        EditorGUILayout.LabelField("Actions", EditorStyles.miniBoldLabel);
+                        for (var i = 0; i < _selected.Choices.Count; i++)
                         {
-                            EditorGUILayout.LabelField(
-                                $"Requires: {choice.ParticipantType}, rating {choice.RequiredRating}",
-                                EditorStyles.miniLabel);
+                            var choice = _selected.Choices[i];
+                            var pressed = GUILayout.Toggle(_previewChoiceIndex == i, choice.Label, "Button");
+                            if (pressed)
+                                _previewChoiceIndex = i;
+
+                            EditorGUILayout.LabelField(FormatConsequences(choice), EditorStyles.miniLabel);
                         }
                     }
 
@@ -378,18 +391,10 @@ namespace Desk.Utilities.Editor
 
         private static string FormatConsequences(ConflictChoice choice)
         {
-            if (!choice.RequiresParticipant)
-            {
-                if (choice.Consequences.Count == 0)
-                    return "No consequences";
+            if (choice.Consequences.Count == 0)
+                return "No consequences";
 
-                return string.Join(", ", choice.Consequences.Select(FormatDelta));
-            }
-
-            return
-                $"Fail(<{choice.RequiredRating}): {FormatDeltaList(choice.FailureConsequences)}\n" +
-                $"Neutral(={choice.RequiredRating}): {FormatDeltaList(choice.NeutralConsequences)}\n" +
-                $"Success(>{choice.RequiredRating}): {FormatDeltaList(choice.SuccessConsequences)}";
+            return string.Join(", ", choice.Consequences.Select(FormatDelta));
         }
 
         private static string FormatDeltaList(IReadOnlyList<StatDelta> deltas)
@@ -482,10 +487,13 @@ namespace Desk.Utilities.Editor
                 null,
                 null,
                 "Describe the conflict.",
-                ConflictUrgency.Normal);
+                ConflictUrgency.Normal,
+                false,
+                ConflictPanelType.Standard);
 
             asset.GetChoicesMutable().Add(new ConflictChoice());
             asset.GetChoicesMutable()[0].SetLabel("Option A");
+            asset.SetParticipantRules(ConflictParticipantType.Student, ParticipantRating.Two);
             asset.GetSpawnMutable().SetUseAppearanceConditions(false);
             asset.GetSpawnMutable().SetCycleAppearChance(0.5f);
 
@@ -521,7 +529,9 @@ namespace Desk.Utilities.Editor
                     copy.Illustration,
                     copy.Sfx,
                     copy.Description,
-                    copy.Urgency);
+                    copy.Urgency,
+                    copy.IsOneShot,
+                    copy.PanelType);
                 EditorUtility.SetDirty(copy);
                 AssetDatabase.SaveAssets();
                 Select(copy);
@@ -550,7 +560,10 @@ namespace Desk.Utilities.Editor
             var location = CreateInstance<LocationDefinition>();
             var path = AssetDatabase.GenerateUniqueAssetPath($"{LocationsFolder}/Location.asset");
             AssetDatabase.CreateAsset(location, path);
-            location.SetIdentity(Path.GetFileNameWithoutExtension(path).ToLowerInvariant(), "New Location");
+            location.SetIdentity(
+                Path.GetFileNameWithoutExtension(path).ToLowerInvariant(),
+                "New Location",
+                SchoolLocationId.Hallway);
             EditorUtility.SetDirty(location);
             AssetDatabase.SaveAssets();
 
@@ -574,26 +587,27 @@ namespace Desk.Utilities.Editor
             if (_selected.Location == null)
                 _validationMessages.Add("Location is not assigned.");
 
-            if (_selected.Choices.Count == 0)
-                _validationMessages.Add("At least one choice is required.");
-
-            for (var i = 0; i < _selected.Choices.Count; i++)
+            if (_selected.PanelType == ConflictPanelType.Standard)
             {
-                var choice = _selected.Choices[i];
-                if (string.IsNullOrWhiteSpace(choice.Label))
-                    _validationMessages.Add($"Choice {i + 1}: label is empty.");
+                if (_selected.Choices.Count == 0)
+                    _validationMessages.Add("Standard panel: at least one choice is required.");
 
-                if (choice.RequiresParticipant && choice.ParticipantType == ConflictParticipantType.None)
-                    _validationMessages.Add($"Choice {i + 1}: participant type is None.");
-
-                if (choice.RequiresParticipant)
+                for (var i = 0; i < _selected.Choices.Count; i++)
                 {
-                    if (choice.FailureConsequences.Count == 0 &&
-                        choice.NeutralConsequences.Count == 0 &&
-                        choice.SuccessConsequences.Count == 0)
-                    {
-                        _validationMessages.Add($"Choice {i + 1}: participant outcomes have no consequences.");
-                    }
+                    if (string.IsNullOrWhiteSpace(_selected.Choices[i].Label))
+                        _validationMessages.Add($"Choice {i + 1}: label is empty.");
+                }
+            }
+            else
+            {
+                if (_selected.ParticipantType == ConflictParticipantType.None)
+                    _validationMessages.Add("Participant panel: participant filter is None.");
+
+                if (_selected.FailureConsequences.Count == 0 &&
+                    _selected.NeutralConsequences.Count == 0 &&
+                    _selected.SuccessConsequences.Count == 0)
+                {
+                    _validationMessages.Add("Participant panel: no outcome consequences.");
                 }
             }
 

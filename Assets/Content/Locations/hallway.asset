@@ -13,4 +13,5 @@ MonoBehaviour:
   m_Name: hallway
   m_EditorClassIdentifier: Desk.Core.School.LocationDefinition, Assembly-CSharp
   id: hallway
-  displayName: "Школьный коридор"
+  displayName: "\u0428\u043A\u043E\u043B\u044C\u043D\u044B\u0439 \u043A\u043E\u0440\u0438\u0434\u043E\u0440"
+  locationId: 1

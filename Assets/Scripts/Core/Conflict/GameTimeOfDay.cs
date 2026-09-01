@@ -11,6 +11,8 @@ namespace Desk.Core.Conflict
     {
         public const int SchoolDayStartMinutes = 8 * 60 + 30;
         public const int SchoolDayEndMinutes = 17 * 60;
+        public const int NoonMinutes = 12 * 60;
+        public const int NightStartMinutes = 16 * 60;
 
         [SerializeField] private int hour;
         [SerializeField] private int minute;

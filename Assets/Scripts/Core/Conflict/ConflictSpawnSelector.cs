@@ -11,7 +11,7 @@ namespace Desk.Core.Conflict
 
         public ConflictSpawnSelector(
             IConflictCatalog catalog,
-            IConflictCompletionState completionState = null,
+            IConflictCompletionState completionState,
             int? seed = null)
         {
             _catalog = catalog;
@@ -28,13 +28,8 @@ namespace Desk.Core.Conflict
             return PickFromChancePool();
         }
 
-        private bool IsAvailable(ConflictDefinition conflict)
-        {
-            if (!conflict.IsOneShot || _completionState == null)
-                return true;
-
-            return !_completionState.IsCompleted(conflict.Id);
-        }
+        private bool IsAvailable(ConflictDefinition conflict) =>
+            !conflict.IsOneShot || !_completionState.IsCompleted(conflict.Id);
 
         private List<(ConflictDefinition conflict, float weight)> CollectConditioned(SchoolWeekDay day, GameTimeOfDay time)
         {

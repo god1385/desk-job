@@ -7,33 +7,36 @@ namespace Desk.Core.Conflict
     {
         private readonly IConflictCompletionState _completionState;
 
-        public ConflictResolver(IConflictCompletionState completionState = null)
+        public ConflictResolver(IConflictCompletionState completionState)
         {
             _completionState = completionState;
         }
 
-        public void Resolve(ConflictChoice choice, IMutableStatState stats) =>
-            Apply(choice.GetConsequencesFor(), stats);
-
-        public void Resolve(ConflictChoice choice, ParticipantRating selectedRating, IMutableStatState stats) =>
-            Apply(choice.GetConsequencesFor(selectedRating), stats);
-
-        public void Resolve(
-            ConflictDefinition conflict,
-            ConflictChoice choice,
-            IMutableStatState stats,
-            ParticipantRating? selectedRating = null)
+        public void ResolveStandard(ConflictDefinition conflict, ConflictChoice choice, GameStatsService stats)
         {
-            Apply(choice.GetConsequencesFor(selectedRating), stats);
-
-            if (conflict.IsOneShot)
-                _completionState?.MarkCompleted(conflict.Id);
+            Apply(choice.Consequences, stats);
+            MarkOneShot(conflict);
         }
 
-        private static void Apply(IReadOnlyList<StatDelta> consequences, IMutableStatState stats)
+        public void ResolveParticipant(
+            ConflictDefinition conflict,
+            ParticipantRating selectedRating,
+            GameStatsService stats)
+        {
+            Apply(conflict.GetParticipantConsequences(selectedRating), stats);
+            MarkOneShot(conflict);
+        }
+
+        private void MarkOneShot(ConflictDefinition conflict)
+        {
+            if (conflict.IsOneShot)
+                _completionState.MarkCompleted(conflict.Id);
+        }
+
+        private static void Apply(IReadOnlyList<StatDelta> consequences, GameStatsService stats)
         {
             for (var i = 0; i < consequences.Count; i++)
-                stats.Apply(consequences[i]);
+                stats.ApplyDelta(consequences[i]);
         }
     }
 }

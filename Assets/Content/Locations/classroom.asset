@@ -13,4 +13,5 @@ MonoBehaviour:
   m_Name: classroom
   m_EditorClassIdentifier: Desk.Core.School.LocationDefinition, Assembly-CSharp
   id: classroom
-  displayName: "Класс 7Б"
+  displayName: "\u041A\u043B\u0430\u0441\u0441 7\u0411"
+  locationId: 2

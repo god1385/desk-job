@@ -5,22 +5,13 @@ namespace Desk.Core.Conflict
     public interface IConflictResolver
     {
         /// <summary>
-        /// Applies plain-choice consequences to the provided mutable stats state.
+        /// Applies standard-panel choice consequences and marks one-shot conflicts completed.
         /// </summary>
-        void Resolve(ConflictChoice choice, IMutableStatState stats);
+        void ResolveStandard(ConflictDefinition conflict, ConflictChoice choice, GameStatsService stats);
 
         /// <summary>
-        /// Applies consequences for a participant-backed choice using the selected rating.
+        /// Applies participant-panel consequences by selected rating and marks one-shot conflicts completed.
         /// </summary>
-        void Resolve(ConflictChoice choice, ParticipantRating selectedRating, IMutableStatState stats);
-
-        /// <summary>
-        /// Applies consequences and marks a one-shot conflict as completed.
-        /// </summary>
-        void Resolve(
-            ConflictDefinition conflict,
-            ConflictChoice choice,
-            IMutableStatState stats,
-            ParticipantRating? selectedRating = null);
+        void ResolveParticipant(ConflictDefinition conflict, ParticipantRating selectedRating, GameStatsService stats);
     }
 }

@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Desk.Core.Conflict.ConflictDefinition, Assembly-CSharp
   id: noise_in_hallway
   title: "Шум в коридоре"
+  panelType: 0
   location: {fileID: 11400000, guid: 91c2e4b84d6a9c1e5f8b2d4a6c708e4b, type: 2}
   illustration: {fileID: 0}
   sfx: {fileID: 0}
@@ -22,21 +23,30 @@ MonoBehaviour:
   isOneShot: 0
   choices:
   - label: "Сделать замечание"
-    requiresParticipant: 0
-    participantType: 0
     consequences:
     - target: 0
       value: -1
     - target: 2
       value: 1
   - label: "Пройти мимо"
-    requiresParticipant: 0
-    participantType: 0
     consequences:
     - target: 0
       value: 1
     - target: 2
       value: -1
+  - label: "Отвести к директору"
+    consequences:
+    - target: 0
+      value: -2
+    - target: 2
+      value: 2
+    - target: 3
+      value: -1
+  participantType: 1
+  requiredRating: 2
+  failureConsequences: []
+  neutralConsequences: []
+  successConsequences: []
   spawn:
     useAppearanceConditions: 0
     days: 31
@@ -48,4 +58,4 @@ MonoBehaviour:
       minute: 0
     weight: 1
     useConditionAppearChance: 0
-    cycleAppearChance: 0.65
+    cycleAppearChance: 1

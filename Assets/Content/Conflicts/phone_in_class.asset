@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e4b02d3f5c95e7b0d2f6a9c3e5b7d81, type: 3}
+  m_Name: phone_in_class
+  m_EditorClassIdentifier: Desk.Core.Conflict.ConflictDefinition, Assembly-CSharp
+  id: phone_in_class
+  title: "Телефон на уроке"
+  panelType: 0
+  location: {fileID: 11400000, guid: a2d3f5c95e7b0d2f6a9c3e5b7d8191c2, type: 2}
+  illustration: {fileID: 0}
+  sfx: {fileID: 0}
+  description: "Ученик сидит в телефоне во время объяснения темы и отвлекает соседей."
+  urgency: 0
+  isOneShot: 0
+  choices:
+  - label: "Забрать телефон до конца дня"
+    consequences:
+    - target: 0
+      value: -1
+    - target: 2
+      value: 1
+  - label: "Попросить убрать"
+    consequences:
+    - target: 0
+      value: 1
+  - label: "Игнорировать"
+    consequences:
+    - target: 0
+      value: 1
+    - target: 2
+      value: -1
+    - target: 1
+      value: -1
+  participantType: 1
+  requiredRating: 2
+  failureConsequences: []
+  neutralConsequences: []
+  successConsequences: []
+  spawn:
+    useAppearanceConditions: 0
+    days: 31
+    timeFrom:
+      hour: 8
+      minute: 30
+    timeTo:
+      hour: 17
+      minute: 0
+    weight: 1
+    useConditionAppearChance: 0
+    cycleAppearChance: 0.85

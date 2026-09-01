@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c5341d342503f543b399bae592b3710, type: 3}
+  m_Name: ConflictCatalog
+  m_EditorClassIdentifier: Assembly-CSharp::Desk.Core.Conflict.ConflictCatalogAsset
+  conflicts:
+  - {fileID: 11400000, guid: b3e4a6d07f8c1e3a7b0d4f6c8e2a91d3, type: 2}
+  - {fileID: 11400000, guid: c4f5b7e18a9d2f4b8c1e5a7d9f3b02e4, type: 2}
+  - {fileID: 11400000, guid: b34edc2b34654e39ab64c20b851d3373, type: 2}
+  - {fileID: 11400000, guid: c7b845f854ea4d5d9b7b50758e984d32, type: 2}
+  - {fileID: 11400000, guid: 1111c5a811be478c8f15dd222febf34f, type: 2}
