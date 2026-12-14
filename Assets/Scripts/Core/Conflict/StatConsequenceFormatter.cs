@@ -8,7 +8,7 @@ namespace Desk.Core.Conflict
     {
         public static string Format(IReadOnlyList<StatDelta> consequences)
         {
-            if (consequences == null || consequences.Count == 0)
+            if (consequences.Count == 0)
                 return "Без эффекта";
 
             var builder = new StringBuilder();
@@ -28,13 +28,6 @@ namespace Desk.Core.Conflict
             return builder.ToString();
         }
 
-        private static string FormatTarget(StatTarget target) => target switch
-        {
-            StatTarget.Students => "Ученики",
-            StatTarget.Colleagues => "Коллеги",
-            StatTarget.Administration => "Админ",
-            StatTarget.Health => "HP",
-            _ => target.ToString()
-        };
+        private static string FormatTarget(StatTarget target) => SubjectMapping.DisplayName(target);
     }
 }

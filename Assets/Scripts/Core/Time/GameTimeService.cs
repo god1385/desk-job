@@ -16,8 +16,11 @@ namespace Desk.Core.Time
         private readonly ReactiveProperty<GameSpeed> _speed = new(GameSpeed.X1);
         private readonly ReactiveProperty<bool> _systemPaused = new(false);
         private readonly ReactiveProperty<bool> _userPaused = new(false);
+        private readonly ReactiveProperty<bool> _menuPaused = new(false);
         private readonly ReactiveProperty<bool> _isPaused = new(false);
         private readonly Subject<Unit> _dayEnded = new();
+
+        public const float MaxFrameSeconds = 0.1f;
 
         private float _secondAccumulator;
         private bool _dayRunning;
@@ -31,6 +34,7 @@ namespace Desk.Core.Time
         public IReadOnlyReactiveProperty<GameSpeed> Speed => _speed;
         public IReadOnlyReactiveProperty<bool> IsPaused => _isPaused;
         public IReadOnlyReactiveProperty<bool> UserPaused => _userPaused;
+        public IReadOnlyReactiveProperty<bool> MenuPaused => _menuPaused;
         public IObservable<Unit> DayEnded => _dayEnded;
 
         public int CurrentTotalMinutes => _currentTotalSeconds.Value / 60;
@@ -49,11 +53,25 @@ namespace Desk.Core.Time
             RefreshPaused();
         }
 
-        public void SetSpeed(GameSpeed speed) => _speed.Value = speed;
+        /// <summary>
+        /// Sets the clock speed and resumes after a player pause.
+        /// </summary>
+        public void SetSpeed(GameSpeed speed)
+        {
+            _speed.Value = speed;
+            _userPaused.Value = false;
+            RefreshPaused();
+        }
 
         public void SetPaused(bool paused)
         {
             _systemPaused.Value = paused;
+            RefreshPaused();
+        }
+
+        public void SetMenuPaused(bool paused)
+        {
+            _menuPaused.Value = paused;
             RefreshPaused();
         }
 
@@ -63,19 +81,26 @@ namespace Desk.Core.Time
             RefreshPaused();
         }
 
+        /// <summary>
+        /// Advances the school clock once per frame. A long hitch cannot replay the whole day.
+        /// </summary>
         public void Tick()
         {
             if (!_dayRunning || _isPaused.Value)
                 return;
 
-            _secondAccumulator += UnityEngine.Time.deltaTime * (int)_speed.Value;
+            var delta = UnityEngine.Mathf.Min(UnityEngine.Time.deltaTime, MaxFrameSeconds);
+            _secondAccumulator += delta * (int)_speed.Value;
             var step = RealSecondsPerGameSecond;
+            if (step <= 0f)
+                return;
 
-            while (_secondAccumulator >= step)
-            {
-                _secondAccumulator -= step;
-                AdvanceOneSecond();
-            }
+            var seconds = (int)(_secondAccumulator / step);
+            if (seconds <= 0)
+                return;
+
+            _secondAccumulator -= seconds * step;
+            AdvanceSeconds(seconds);
         }
 
         /// <summary>
@@ -86,24 +111,15 @@ namespace Desk.Core.Time
             if (minutes <= 0 || !_dayRunning)
                 return;
 
-            var next = _currentTotalSeconds.Value + minutes * 60;
-            if (next >= DayEndSeconds)
-            {
-                _currentTotalSeconds.Value = DayEndSeconds;
-                _dayRunning = false;
-                _dayEnded.OnNext(Unit.Default);
-                return;
-            }
-
-            _currentTotalSeconds.Value = next;
+            AdvanceSeconds(minutes * 60);
         }
 
         private void RefreshPaused() =>
-            _isPaused.Value = _systemPaused.Value || _userPaused.Value;
+            _isPaused.Value = _systemPaused.Value || _userPaused.Value || _menuPaused.Value;
 
-        private void AdvanceOneSecond()
+        private void AdvanceSeconds(int seconds)
         {
-            var next = _currentTotalSeconds.Value + 1;
+            var next = _currentTotalSeconds.Value + seconds;
             if (next >= DayEndSeconds)
             {
                 _currentTotalSeconds.Value = DayEndSeconds;
@@ -121,6 +137,7 @@ namespace Desk.Core.Time
             _speed.Dispose();
             _systemPaused.Dispose();
             _userPaused.Dispose();
+            _menuPaused.Dispose();
             _isPaused.Dispose();
             _dayEnded.Dispose();
         }

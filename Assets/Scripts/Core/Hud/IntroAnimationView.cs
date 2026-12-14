@@ -1,5 +1,5 @@
 using System;
-using DG.Tweening;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -12,35 +12,43 @@ namespace Desk.Core.Hud
         [SerializeField] private Sprite[] frames = new Sprite[20];
         [SerializeField] private float frameDurationSeconds = 0.08f;
 
-        private Tween _playback;
+        private Coroutine _playback;
 
         private void Awake() => Hide();
 
         public void Play(Action onCompleted)
         {
-            _playback?.Kill();
+            if (_playback != null)
+                StopCoroutine(_playback);
 
             root.SetActive(true);
-            ApplyFrame(0);
-
-            var lastIndex = Mathf.Max(0, frames.Length - 1);
-            var duration = Mathf.Max(0.01f, frameDurationSeconds) * frames.Length;
-
-            _playback = DOTween
-                .To(() => 0f, value => ApplyFrame(Mathf.FloorToInt(value)), lastIndex + 0.999f, duration)
-                .SetEase(Ease.Linear)
-                .OnComplete(() =>
-                {
-                    Hide();
-                    onCompleted();
-                });
+            _playback = StartCoroutine(PlayRoutine(onCompleted));
         }
 
         public void Hide()
         {
-            _playback?.Kill();
+            if (_playback != null)
+            {
+                StopCoroutine(_playback);
+                _playback = null;
+            }
+
+            root.SetActive(false);
+        }
+
+        private IEnumerator PlayRoutine(Action onCompleted)
+        {
+            var count = Mathf.Max(1, frames.Length);
+            var step = Mathf.Max(0.01f, frameDurationSeconds);
+            for (var i = 0; i < count; i++)
+            {
+                ApplyFrame(i);
+                yield return new WaitForSecondsRealtime(step);
+            }
+
             _playback = null;
             root.SetActive(false);
+            onCompleted();
         }
 
         private void ApplyFrame(int index)
@@ -53,6 +61,10 @@ namespace Desk.Core.Hud
                 frameImage.sprite = frames[clamped];
         }
 
-        private void OnDestroy() => _playback?.Kill();
+        private void OnDestroy()
+        {
+            if (_playback != null)
+                StopCoroutine(_playback);
+        }
     }
 }

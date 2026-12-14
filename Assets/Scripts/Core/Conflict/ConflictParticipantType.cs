@@ -4,6 +4,9 @@ namespace Desk.Core.Conflict
     {
         None = 0,
         Student = 1,
-        Colleague = 2
+        Colleague = 2,
+        Parent = 3,
+        Administration = 4,
+        Partner = 5
     }
 }

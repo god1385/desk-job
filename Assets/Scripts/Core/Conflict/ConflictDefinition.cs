@@ -8,8 +8,8 @@ namespace Desk.Core.Conflict
     [CreateAssetMenu(fileName = "Conflict", menuName = "Desk Job/Conflict", order = 1)]
     public class ConflictDefinition : ScriptableObject
     {
-        public const float NormalReactionSeconds = 90f;
-        public const float UrgentReactionSeconds = 45f;
+        public const float NormalReactionSeconds = 30f;
+        public const float UrgentReactionSeconds = 10f;
 
         [SerializeField] private string id;
         [SerializeField] private string title;
@@ -20,7 +20,9 @@ namespace Desk.Core.Conflict
         [SerializeField] [TextArea(3, 8)] private string description;
         [SerializeField] private ConflictUrgency urgency = ConflictUrgency.Normal;
         [SerializeField] private bool isOneShot;
+        [SerializeField] private int campaignWeek;
         [SerializeField] private List<ConflictChoice> choices = new();
+        [SerializeField] private ReputationFaction subject = ReputationFaction.Students;
         [SerializeField] private ConflictParticipantType participantType = ConflictParticipantType.Student;
         [SerializeField] private ParticipantRating requiredRating = ParticipantRating.Two;
         [SerializeField] private List<StatDelta> failureConsequences = new();
@@ -37,6 +39,17 @@ namespace Desk.Core.Conflict
         public string Description => description;
         public ConflictUrgency Urgency => urgency;
         public bool IsOneShot => isOneShot;
+        public int CampaignWeek => campaignWeek;
+        public SchoolLocationId ResolvedLocationId =>
+            location != null ? location.LocationId : SubjectLocations.For(Subject);
+        public string LocationDisplayName =>
+            location != null
+                ? location.DisplayName
+                : SubjectLocations.DisplayName(ResolvedLocationId);
+        public ReputationFaction Subject =>
+            panelType == ConflictPanelType.Participant
+                ? SubjectMapping.ToFaction(participantType)
+                : subject;
         public IReadOnlyList<ConflictChoice> Choices => choices;
         public ConflictParticipantType ParticipantType => participantType;
         public ParticipantRating RequiredRating => requiredRating;
@@ -81,6 +94,22 @@ namespace Desk.Core.Conflict
             participantType = type;
             requiredRating = rating;
         }
+
+        /// <summary>
+        /// Sets the subject faction for a standard-panel conflict.
+        /// </summary>
+        public void SetSubject(ReputationFaction value) => subject = value;
+
+        /// <summary>
+        /// 0 = любая неделя кампании; 1 или 2 = только эта неделя банка кейсов.
+        /// </summary>
+        public void SetCampaignWeek(int week) => campaignWeek = week;
+
+        /// <summary>
+        /// 0 matches every campaign week; 1 and 2 match only that bank week.
+        /// </summary>
+        public bool MatchesCampaignWeek(int week) =>
+            campaignWeek == 0 || campaignWeek == week;
 
         public List<ConflictChoice> GetChoicesMutable() => choices;
         public List<StatDelta> GetFailureConsequencesMutable() => failureConsequences;

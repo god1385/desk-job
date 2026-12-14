@@ -1,0 +1,1639 @@
+fileFormatVersion: 2
+guid: 9c33b7f109013e14fb5c6fc077453d5b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6848430534853323935
+    second: isometry_0
+  - first:
+      213: 8095555020865046437
+    second: isometry_1
+  - first:
+      213: 6091191267600075365
+    second: isometry_2
+  - first:
+      213: -358603747732085793
+    second: isometry_3
+  - first:
+      213: -6043037397906253868
+    second: isometry_4
+  - first:
+      213: 29894760999916407
+    second: isometry_5
+  - first:
+      213: -6299604233214608996
+    second: isometry_6
+  - first:
+      213: 6754515011748077504
+    second: isometry_7
+  - first:
+      213: 4512436808617106118
+    second: isometry_8
+  - first:
+      213: 4039992425593049907
+    second: isometry_9
+  - first:
+      213: -1040414907167017194
+    second: isometry_10
+  - first:
+      213: -1997993539324672636
+    second: isometry_11
+  - first:
+      213: -160880124557848646
+    second: isometry_12
+  - first:
+      213: -9024457087296810210
+    second: isometry_13
+  - first:
+      213: -4569205658831761584
+    second: isometry_14
+  - first:
+      213: 3059192983037183522
+    second: isometry_15
+  - first:
+      213: -7536456041418673557
+    second: isometry_16
+  - first:
+      213: 8408457870410995647
+    second: isometry_17
+  - first:
+      213: 2129295368253593981
+    second: isometry_18
+  - first:
+      213: -7149824732771022545
+    second: isometry_19
+  - first:
+      213: 1712410514379543885
+    second: isometry_20
+  - first:
+      213: 3419264130759616083
+    second: isometry_21
+  - first:
+      213: 1939337222233287042
+    second: isometry_22
+  - first:
+      213: 2212292224865460845
+    second: isometry_23
+  - first:
+      213: 8140677474570295258
+    second: isometry_24
+  - first:
+      213: -673698379642681200
+    second: isometry_25
+  - first:
+      213: 7826059570983251753
+    second: isometry_26
+  - first:
+      213: 4478380921363579629
+    second: isometry_27
+  - first:
+      213: -4973990898968993993
+    second: isometry_28
+  - first:
+      213: -7664821757207832772
+    second: isometry_29
+  - first:
+      213: -5238808684228398620
+    second: isometry_30
+  - first:
+      213: 256662710514273562
+    second: isometry_31
+  - first:
+      213: 5794450885062086329
+    second: isometry_32
+  - first:
+      213: -3064943736941873641
+    second: isometry_33
+  - first:
+      213: 2793412424853407507
+    second: isometry_34
+  - first:
+      213: -1000697708587641852
+    second: isometry_35
+  - first:
+      213: -1296512900136232497
+    second: isometry_36
+  - first:
+      213: 2318527399083857258
+    second: isometry_37
+  - first:
+      213: 1191982239319737185
+    second: isometry_38
+  - first:
+      213: -8191639605133616754
+    second: isometry_39
+  - first:
+      213: 5248901539394930634
+    second: isometry_40
+  - first:
+      213: -628532325990422682
+    second: isometry_41
+  - first:
+      213: 6778861474693055619
+    second: isometry_42
+  - first:
+      213: 7422555870863617441
+    second: isometry_43
+  - first:
+      213: 9051372946445572257
+    second: isometry_44
+  - first:
+      213: -1151911446176491373
+    second: isometry_45
+  - first:
+      213: -8928039912479606543
+    second: isometry_46
+  - first:
+      213: -6064119696490601576
+    second: isometry_47
+  - first:
+      213: 8991653826045029506
+    second: isometry_48
+  - first:
+      213: -4015551303114339570
+    second: map_room_class
+  - first:
+      213: 2737819037499679615
+    second: map_room_office
+  - first:
+      213: -4270838614385554949
+    second: map_room_cafeteria
+  - first:
+      213: -334196616729397238
+    second: map_room_director
+  - first:
+      213: -5304321798553841781
+    second: map_room_library
+  - first:
+      213: -6808250115146504304
+    second: map_room_recreation
+  - first:
+      213: 5396478932303264489
+    second: map_room_stairs
+  - first:
+      213: 4381304979711932336
+    second: map_room_corridor
+  - first:
+      213: 9123284879544307671
+    second: map_walk_down_1
+  - first:
+      213: 5315635941927962189
+    second: map_walk_down_2
+  - first:
+      213: 3325413470507723707
+    second: map_walk_down_3
+  - first:
+      213: -2760745019435834230
+    second: map_walk_up_1
+  - first:
+      213: -1419728964572152488
+    second: map_walk_up_2
+  - first:
+      213: 1253016014828170239
+    second: map_walk_up_3
+  - first:
+      213: -803762860754093080
+    second: map_walk_left_1
+  - first:
+      213: -2051970432561484702
+    second: map_walk_left_2
+  - first:
+      213: -5878987401169472470
+    second: map_walk_left_3
+  - first:
+      213: -4118064804254727172
+    second: map_walk_right_1
+  - first:
+      213: -8241760021240734261
+    second: map_walk_right_2
+  - first:
+      213: 2235658238805957458
+    second: map_walk_right_3
+  - first:
+      213: 5451348454489634185
+    second: map_module_corner_in
+  - first:
+      213: 5686551387474880738
+    second: map_module_corner_out
+  - first:
+      213: 6527414599275471665
+    second: map_module_wall_door
+  - first:
+      213: 5722685922405489552
+    second: map_module_wall_window
+  - first:
+      213: 5976987107073597042
+    second: map_module_wall_board
+  - first:
+      213: -6972063205750806972
+    second: map_floor_1
+  - first:
+      213: -4016682990634281326
+    second: map_floor_2
+  - first:
+      213: -1139551882651673978
+    second: map_prop_desk_a
+  - first:
+      213: 6640858354584081199
+    second: map_prop_desk_b
+  - first:
+      213: -7761855429545924124
+    second: map_prop_desk_c
+  - first:
+      213: -1920284764074970250
+    second: map_prop_table_chairs
+  - first:
+      213: 8600411169062534906
+    second: map_prop_table
+  - first:
+      213: 6875159361922825030
+    second: map_prop_computer
+  - first:
+      213: -5617039588845199419
+    second: map_prop_shelf
+  - first:
+      213: 8897238432717623483
+    second: map_prop_cabinet_a
+  - first:
+      213: 8025070688361935310
+    second: map_prop_cabinet_b
+  - first:
+      213: -4753226838877438725
+    second: map_prop_cabinet_c
+  - first:
+      213: 7830837038206080285
+    second: map_prop_cabinet_d
+  - first:
+      213: -4659644785917814944
+    second: map_prop_sofa
+  - first:
+      213: 1402710379274451347
+    second: map_prop_plant_a
+  - first:
+      213: -3184947637015936449
+    second: map_prop_plant_b
+  - first:
+      213: -103820158969559178
+    second: map_prop_plant_c
+  - first:
+      213: -584797767541060362
+    second: map_prop_bin
+  - first:
+      213: -2861821116508406261
+    second: map_prop_cooler
+  - first:
+      213: 2015480671571642364
+    second: map_prop_stand
+  - first:
+      213: 856436443779975343
+    second: map_prop_board_a
+  - first:
+      213: 4445892983244608404
+    second: map_prop_board_b
+  - first:
+      213: 1513923178522308978
+    second: map_prop_shelf_open
+  - first:
+      213: 6027564977637314812
+    second: map_prop_shelf_low
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: map_room_class
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 666
+        width: 276
+        height: 223
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0b43887d55e548c0800000000000000
+      internalID: -4015551303114339570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_room_office
+      rect:
+        serializedVersion: 2
+        x: 369
+        y: 668
+        width: 247
+        height: 220
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f736875b8efaef520800000000000000
+      internalID: 2737819037499679615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_room_cafeteria
+      rect:
+        serializedVersion: 2
+        x: 628
+        y: 665
+        width: 249
+        height: 224
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf9078878eeeab4c0800000000000000
+      internalID: -4270838614385554949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_room_director
+      rect:
+        serializedVersion: 2
+        x: 891
+        y: 672
+        width: 239
+        height: 213
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a08f4be92f1bc5bf0800000000000000
+      internalID: -334196616729397238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_room_library
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 440
+        width: 273
+        height: 227
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8f46de7d634366b0800000000000000
+      internalID: -5304321798553841781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_room_recreation
+      rect:
+        serializedVersion: 2
+        x: 369
+        y: 446
+        width: 260
+        height: 221
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0972ea8879c3481a0800000000000000
+      internalID: -6808250115146504304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_room_stairs
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 450
+        width: 247
+        height: 214
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9eab0d54ff424ea40800000000000000
+      internalID: 5396478932303264489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_room_corridor
+      rect:
+        serializedVersion: 2
+        x: 899
+        y: 449
+        width: 224
+        height: 203
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b731687aa58dcc30800000000000000
+      internalID: 4381304979711932336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_walk_down_1
+      rect:
+        serializedVersion: 2
+        x: 1164
+        y: 685
+        width: 55
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7df4eedb24b6c9e70800000000000000
+      internalID: 9123284879544307671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_walk_down_2
+      rect:
+        serializedVersion: 2
+        x: 1247
+        y: 684
+        width: 56
+        height: 131
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d464ae9c9bee4c940800000000000000
+      internalID: 5315635941927962189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_walk_down_3
+      rect:
+        serializedVersion: 2
+        x: 1331
+        y: 683
+        width: 55
+        height: 132
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbb69e0ceed362e20800000000000000
+      internalID: 3325413470507723707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_walk_up_1
+      rect:
+        serializedVersion: 2
+        x: 1164
+        y: 533
+        width: 56
+        height: 132
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a842919280ddfa9d0800000000000000
+      internalID: -2760745019435834230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_walk_up_2
+      rect:
+        serializedVersion: 2
+        x: 1247
+        y: 533
+        width: 57
+        height: 131
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85df75d570c1c4ce0800000000000000
+      internalID: -1419728964572152488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_walk_up_3
+      rect:
+        serializedVersion: 2
+        x: 1332
+        y: 532
+        width: 57
+        height: 132
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffb65bd3d6b936110800000000000000
+      internalID: 1253016014828170239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_walk_left_1
+      rect:
+        serializedVersion: 2
+        x: 1155
+        y: 378
+        width: 63
+        height: 123
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ebb919cfe578d4f0800000000000000
+      internalID: -803762860754093080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_walk_left_2
+      rect:
+        serializedVersion: 2
+        x: 1242
+        y: 378
+        width: 62
+        height: 123
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26c619d63cfe583e0800000000000000
+      internalID: -2051970432561484702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_walk_left_3
+      rect:
+        serializedVersion: 2
+        x: 1330
+        y: 377
+        width: 62
+        height: 124
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a24fb4a5b14a96ea0800000000000000
+      internalID: -5878987401169472470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_walk_right_1
+      rect:
+        serializedVersion: 2
+        x: 1153
+        y: 224
+        width: 62
+        height: 131
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf3cb5401e1b9d6c0800000000000000
+      internalID: -4118064804254727172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_walk_right_2
+      rect:
+        serializedVersion: 2
+        x: 1241
+        y: 224
+        width: 66
+        height: 131
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcd1ee96de26f9d80800000000000000
+      internalID: -8241760021240734261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_walk_right_3
+      rect:
+        serializedVersion: 2
+        x: 1328
+        y: 221
+        width: 65
+        height: 134
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25b543bb257a60f10800000000000000
+      internalID: 2235658238805957458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_module_corner_in
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 320
+        width: 128
+        height: 115
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 985bab0798417ab40800000000000000
+      internalID: 5451348454489634185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_module_corner_out
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 317
+        width: 109
+        height: 115
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e8e177bb50baee40800000000000000
+      internalID: 5686551387474880738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_module_wall_door
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 318
+        width: 85
+        height: 118
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 133638b8ef8069a50800000000000000
+      internalID: 6527414599275471665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_module_wall_window
+      rect:
+        serializedVersion: 2
+        x: 507
+        y: 315
+        width: 96
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09b9b1eb6801b6f40800000000000000
+      internalID: 5722685922405489552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_module_wall_board
+      rect:
+        serializedVersion: 2
+        x: 643
+        y: 314
+        width: 97
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27e16304b1682f250800000000000000
+      internalID: 5976987107073597042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_floor_1
+      rect:
+        serializedVersion: 2
+        x: 777
+        y: 327
+        width: 109
+        height: 70
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 446e6a534714e3f90800000000000000
+      internalID: -6972063205750806972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_floor_2
+      rect:
+        serializedVersion: 2
+        x: 917
+        y: 315
+        width: 175
+        height: 108
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 296d3efe910e148c0800000000000000
+      internalID: -4016682990634281326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_prop_desk_a
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 176
+        width: 69
+        height: 84
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68a5b6fa99f7f20f0800000000000000
+      internalID: -1139551882651673978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_prop_desk_b
+      rect:
+        serializedVersion: 2
+        x: 173
+        y: 183
+        width: 76
+        height: 81
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f235bac1d71192c50800000000000000
+      internalID: 6640858354584081199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_prop_desk_c
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 171
+        width: 90
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e96af36c99584490800000000000000
+      internalID: -7761855429545924124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_prop_table_chairs
+      rect:
+        serializedVersion: 2
+        x: 357
+        y: 169
+        width: 112
+        height: 111
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67377b16e27c955e0800000000000000
+      internalID: -1920284764074970250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_prop_table
+      rect:
+        serializedVersion: 2
+        x: 483
+        y: 177
+        width: 89
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afe364e246cca5770800000000000000
+      internalID: 8600411169062534906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_prop_computer
+      rect:
+        serializedVersion: 2
+        x: 584
+        y: 177
+        width: 94
+        height: 95
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64b7c957309796f50800000000000000
+      internalID: 6875159361922825030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_prop_shelf
+      rect:
+        serializedVersion: 2
+        x: 689
+        y: 169
+        width: 68
+        height: 121
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cf539911444c02b0800000000000000
+      internalID: -5617039588845199419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_prop_cabinet_a
+      rect:
+        serializedVersion: 2
+        x: 777
+        y: 180
+        width: 53
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb056180737597b70800000000000000
+      internalID: 8897238432717623483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_prop_cabinet_b
+      rect:
+        serializedVersion: 2
+        x: 847
+        y: 170
+        width: 76
+        height: 106
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec1763db547ce5f60800000000000000
+      internalID: 8025070688361935310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_prop_cabinet_c
+      rect:
+        serializedVersion: 2
+        x: 937
+        y: 169
+        width: 59
+        height: 115
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfc7bdbaf55290eb0800000000000000
+      internalID: -4753226838877438725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_prop_cabinet_d
+      rect:
+        serializedVersion: 2
+        x: 1016
+        y: 176
+        width: 87
+        height: 87
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d15de34fbc8bcac60800000000000000
+      internalID: 7830837038206080285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_prop_sofa
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 19
+        width: 119
+        height: 113
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0671edb41cd955fb0800000000000000
+      internalID: -4659644785917814944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_prop_plant_a
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 25
+        width: 98
+        height: 117
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 399386778ad677310800000000000000
+      internalID: 1402710379274451347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_prop_plant_b
+      rect:
+        serializedVersion: 2
+        x: 317
+        y: 34
+        width: 57
+        height: 103
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f32027baffaccc3d0800000000000000
+      internalID: -3184947637015936449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_prop_plant_c
+      rect:
+        serializedVersion: 2
+        x: 385
+        y: 35
+        width: 64
+        height: 87
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67748109d182f8ef0800000000000000
+      internalID: -103820158969559178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_prop_bin
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 41
+        width: 46
+        height: 61
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fc0640678162e7f0800000000000000
+      internalID: -584797767541060362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_prop_cooler
+      rect:
+        serializedVersion: 2
+        x: 523
+        y: 32
+        width: 54
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0efdcb6bd4c848d0800000000000000
+      internalID: -2861821116508406261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_prop_stand
+      rect:
+        serializedVersion: 2
+        x: 594
+        y: 30
+        width: 92
+        height: 97
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf781b80efc68fb10800000000000000
+      internalID: 2015480671571642364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_prop_board_a
+      rect:
+        serializedVersion: 2
+        x: 698
+        y: 31
+        width: 118
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa84434786ca2eb00800000000000000
+      internalID: 856436443779975343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_prop_board_b
+      rect:
+        serializedVersion: 2
+        x: 823
+        y: 31
+        width: 104
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49352b7ec1cf2bd30800000000000000
+      internalID: 4445892983244608404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_prop_shelf_open
+      rect:
+        serializedVersion: 2
+        x: 940
+        y: 25
+        width: 79
+        height: 113
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2717d091c19820510800000000000000
+      internalID: 1513923178522308978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_prop_shelf_low
+      rect:
+        serializedVersion: 2
+        x: 1034
+        y: 25
+        width: 73
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf058a8696636a350800000000000000
+      internalID: 6027564977637314812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      isometry_0: 6848430534853323935
+      isometry_1: 8095555020865046437
+      isometry_10: -1040414907167017194
+      isometry_11: -1997993539324672636
+      isometry_12: -160880124557848646
+      isometry_13: -9024457087296810210
+      isometry_14: -4569205658831761584
+      isometry_15: 3059192983037183522
+      isometry_16: -7536456041418673557
+      isometry_17: 8408457870410995647
+      isometry_18: 2129295368253593981
+      isometry_19: -7149824732771022545
+      isometry_2: 6091191267600075365
+      isometry_20: 1712410514379543885
+      isometry_21: 3419264130759616083
+      isometry_22: 1939337222233287042
+      isometry_23: 2212292224865460845
+      isometry_24: 8140677474570295258
+      isometry_25: -673698379642681200
+      isometry_26: 7826059570983251753
+      isometry_27: 4478380921363579629
+      isometry_28: -4973990898968993993
+      isometry_29: -7664821757207832772
+      isometry_3: -358603747732085793
+      isometry_30: -5238808684228398620
+      isometry_31: 256662710514273562
+      isometry_32: 5794450885062086329
+      isometry_33: -3064943736941873641
+      isometry_34: 2793412424853407507
+      isometry_35: -1000697708587641852
+      isometry_36: -1296512900136232497
+      isometry_37: 2318527399083857258
+      isometry_38: 1191982239319737185
+      isometry_39: -8191639605133616754
+      isometry_4: -6043037397906253868
+      isometry_40: 5248901539394930634
+      isometry_41: -628532325990422682
+      isometry_42: 6778861474693055619
+      isometry_43: 7422555870863617441
+      isometry_44: 9051372946445572257
+      isometry_45: -1151911446176491373
+      isometry_46: -8928039912479606543
+      isometry_47: -6064119696490601576
+      isometry_48: 8991653826045029506
+      isometry_5: 29894760999916407
+      isometry_6: -6299604233214608996
+      isometry_7: 6754515011748077504
+      isometry_8: 4512436808617106118
+      isometry_9: 4039992425593049907
+      map_floor_1: -6972063205750806972
+      map_floor_2: -4016682990634281326
+      map_module_corner_in: 5451348454489634185
+      map_module_corner_out: 5686551387474880738
+      map_module_wall_board: 5976987107073597042
+      map_module_wall_door: 6527414599275471665
+      map_module_wall_window: 5722685922405489552
+      map_prop_bin: -584797767541060362
+      map_prop_board_a: 856436443779975343
+      map_prop_board_b: 4445892983244608404
+      map_prop_cabinet_a: 8897238432717623483
+      map_prop_cabinet_b: 8025070688361935310
+      map_prop_cabinet_c: -4753226838877438725
+      map_prop_cabinet_d: 7830837038206080285
+      map_prop_computer: 6875159361922825030
+      map_prop_cooler: -2861821116508406261
+      map_prop_desk_a: -1139551882651673978
+      map_prop_desk_b: 6640858354584081199
+      map_prop_desk_c: -7761855429545924124
+      map_prop_plant_a: 1402710379274451347
+      map_prop_plant_b: -3184947637015936449
+      map_prop_plant_c: -103820158969559178
+      map_prop_shelf: -5617039588845199419
+      map_prop_shelf_low: 6027564977637314812
+      map_prop_shelf_open: 1513923178522308978
+      map_prop_sofa: -4659644785917814944
+      map_prop_stand: 2015480671571642364
+      map_prop_table: 8600411169062534906
+      map_prop_table_chairs: -1920284764074970250
+      map_room_cafeteria: -4270838614385554949
+      map_room_class: -4015551303114339570
+      map_room_corridor: 4381304979711932336
+      map_room_director: -334196616729397238
+      map_room_library: -5304321798553841781
+      map_room_office: 2737819037499679615
+      map_room_recreation: -6808250115146504304
+      map_room_stairs: 5396478932303264489
+      map_walk_down_1: 9123284879544307671
+      map_walk_down_2: 5315635941927962189
+      map_walk_down_3: 3325413470507723707
+      map_walk_left_1: -803762860754093080
+      map_walk_left_2: -2051970432561484702
+      map_walk_left_3: -5878987401169472470
+      map_walk_right_1: -4118064804254727172
+      map_walk_right_2: -8241760021240734261
+      map_walk_right_3: 2235658238805957458
+      map_walk_up_1: -2760745019435834230
+      map_walk_up_2: -1419728964572152488
+      map_walk_up_3: 1253016014828170239
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

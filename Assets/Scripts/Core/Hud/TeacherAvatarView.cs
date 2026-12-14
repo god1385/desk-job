@@ -11,6 +11,7 @@ namespace Desk.Core.Hud
 
         private float _idleIntervalSeconds = 3f;
         private float _frameDurationSeconds = 0.12f;
+        private float _idleWaitSeconds = 3f;
         private bool _isMale = true;
         private bool _hasGender;
         private bool _animationEnabled;
@@ -22,6 +23,7 @@ namespace Desk.Core.Hud
         {
             _idleIntervalSeconds = Mathf.Max(0.1f, idleIntervalSeconds);
             _frameDurationSeconds = Mathf.Max(0.01f, frameDurationSeconds);
+            _idleWaitSeconds = NextIdleWait();
         }
 
         public void SetGender(bool isMale)
@@ -76,14 +78,18 @@ namespace Desk.Core.Hud
                 return;
             }
 
-            if (_timer < _idleIntervalSeconds)
+            if (_timer < _idleWaitSeconds)
                 return;
 
             _timer = 0f;
+            _idleWaitSeconds = NextIdleWait();
             _isPlayingAnimation = true;
             _frameIndex = 0;
             ApplyFrame(0);
         }
+
+        private float NextIdleWait() =>
+            Random.Range(_idleIntervalSeconds * 0.4f, _idleIntervalSeconds * 2.6f);
 
         private Sprite[] CurrentFrames() => _isMale ? maleFrames : femaleFrames;
 

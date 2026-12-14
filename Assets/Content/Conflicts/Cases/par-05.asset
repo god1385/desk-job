@@ -1,0 +1,76 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e4b02d3f5c95e7b0d2f6a9c3e5b7d81, type: 3}
+  m_Name: par-05
+  m_EditorClassIdentifier: Desk.Core.Conflict.ConflictDefinition, Assembly-CSharp
+  id: "PAR-05"
+  title: "Напряжение на родительском собрании"
+  panelType: 0
+  location: {fileID: 0}
+  illustration: {fileID: 0}
+  sfx: {fileID: 0}
+  description: "На собрании один родитель публично обвиняет вас в предвзятости к его ребёнку."
+  urgency: 0
+  isOneShot: 1
+  campaignWeek: 1
+  choices:
+  - label: "Жёстко ответить и привести факты при всех родителях"
+    consequences:
+    - target: 4
+      value: -1
+    - target: 2
+      value: 1
+    helper:
+      required: 0
+      kind: 1
+      role: 0
+      minRating: 1
+  - label: "Промолчать и не защищать свою позицию перед классом родителей"
+    consequences:
+    - target: 0
+      value: -1
+    - target: 4
+      value: 1
+    helper:
+      required: 0
+      kind: 1
+      role: 0
+      minRating: 1
+  - label: "Предложить обсудить ситуацию отдельно после собрания"
+    consequences:
+    - target: 4
+      value: 1
+    - target: 3
+      value: -2
+    helper:
+      required: 0
+      kind: 1
+      role: 0
+      minRating: 1
+  subject: 3
+  participantType: 0
+  requiredRating: 2
+  failureConsequences: []
+  neutralConsequences: []
+  successConsequences: []
+  spawn:
+    useAppearanceConditions: 0
+    days: 31
+    timeFrom:
+      hour: 8
+      minute: 30
+    timeTo:
+      hour: 17
+      minute: 0
+    weight: 1
+    useConditionAppearChance: 0
+    cycleAppearChance: 1

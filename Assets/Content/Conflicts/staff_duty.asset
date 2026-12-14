@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e4b02d3f5c95e7b0d2f6a9c3e5b7d81, type: 3}
   m_Name: staff_duty
   m_EditorClassIdentifier: Desk.Core.Conflict.ConflictDefinition, Assembly-CSharp
-  id: staff_duty
+  id: "staff_duty"
   title: "Дежурство в учительской"
   panelType: 1
   location: {fileID: 11400000, guid: 67a382e631dc4f479af3289bce8ac3a3, type: 2}
@@ -20,8 +20,10 @@ MonoBehaviour:
   sfx: {fileID: 0}
   description: "Нужно срочно закрыть кабинет и провести короткий обход. Выберите ученика на помощь."
   urgency: 0
+  campaignWeek: 0
   isOneShot: 0
   choices: []
+  subject: 1
   participantType: 1
   requiredRating: 2
   failureConsequences:

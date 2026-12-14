@@ -1,0 +1,443 @@
+fileFormatVersion: 2
+guid: d12bcfbab62019046a41632cc8cad779
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 578654942867867204
+    second: windows_ui_0
+  - first:
+      213: -8720123826280290633
+    second: windows_ui_1
+  - first:
+      213: -6531290973079387126
+    second: windows_ui_2
+  - first:
+      213: 1334999697248547227
+    second: windows_ui_3
+  - first:
+      213: -904612411664329047
+    second: windows_ui_4
+  - first:
+      213: 1809134572993426874
+    second: windows_ui_5
+  - first:
+      213: 2147363297240213820
+    second: windows_ui_6
+  - first:
+      213: 2894982878524561720
+    second: windows_ui_7
+  - first:
+      213: -245134138279311776
+    second: windows_ui_8
+  - first:
+      213: 7838790403755473973
+    second: windows_ui_9
+  - first:
+      213: 7008883187399414999
+    second: hud_conflicts_panel
+  - first:
+      213: -4668587821643736933
+    second: hud_relationships_panel
+  - first:
+      213: 1931413875704765538
+    second: hud_conflict_card_light
+  - first:
+      213: 8742667720246514773
+    second: hud_conflict_card_dark
+  - first:
+      213: -6314402844276237256
+    second: hud_conflict_map_callout
+  - first:
+      213: -6003244326164338807
+    second: hud_windows_sliver
+  - first:
+      213: 5516120088845535854
+    second: hud_right_panel_middle
+  - first:
+      213: 6574417693553402115
+    second: hud_right_panel_bottom
+  - first:
+      213: 1904109491694082795
+    second: hud_bottom_wide_panel
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: hud_conflicts_panel
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 259
+        width: 291
+        height: 666
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d45621df1e844160800000000000000
+      internalID: 7008883187399414999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hud_relationships_panel
+      rect:
+        serializedVersion: 2
+        x: 1348
+        y: 593
+        width: 312
+        height: 332
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b98d5388c18d53fb0800000000000000
+      internalID: -4668587821643736933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hud_conflict_card_light
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 833
+        width: 260
+        height: 91
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26c94a7dfa2cdca10800000000000000
+      internalID: 1931413875704765538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hud_conflict_card_dark
+      rect:
+        serializedVersion: 2
+        x: 343
+        y: 735
+        width: 254
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 554519e88f1345970800000000000000
+      internalID: 8742667720246514773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hud_conflict_map_callout
+      rect:
+        serializedVersion: 2
+        x: 628
+        y: 539
+        width: 241
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83cd23a711cbe58a0800000000000000
+      internalID: -6314402844276237256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hud_windows_sliver
+      rect:
+        serializedVersion: 2
+        x: 372
+        y: 499
+        width: 52
+        height: 88
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9876817871130bca0800000000000000
+      internalID: -6003244326164338807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hud_right_panel_middle
+      rect:
+        serializedVersion: 2
+        x: 1348
+        y: 382
+        width: 312
+        height: 202
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6ac802cef13d8c40800000000000000
+      internalID: 5516120088845535854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hud_right_panel_bottom
+      rect:
+        serializedVersion: 2
+        x: 1346
+        y: 19
+        width: 316
+        height: 356
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3012b4d3f060d3b50800000000000000
+      internalID: 6574417693553402115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hud_bottom_wide_panel
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 13
+        width: 1324
+        height: 171
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bea10e98e71cc6a10800000000000000
+      internalID: 1904109491694082795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      hud_bottom_wide_panel: 1904109491694082795
+      hud_conflict_card_dark: 8742667720246514773
+      hud_conflict_card_light: 1931413875704765538
+      hud_conflict_map_callout: -6314402844276237256
+      hud_conflicts_panel: 7008883187399414999
+      hud_relationships_panel: -4668587821643736933
+      hud_right_panel_bottom: 6574417693553402115
+      hud_right_panel_middle: 5516120088845535854
+      hud_windows_sliver: -6003244326164338807
+      windows_ui_0: 578654942867867204
+      windows_ui_1: -8720123826280290633
+      windows_ui_2: -6531290973079387126
+      windows_ui_3: 1334999697248547227
+      windows_ui_4: -904612411664329047
+      windows_ui_5: 1809134572993426874
+      windows_ui_6: 2147363297240213820
+      windows_ui_7: 2894982878524561720
+      windows_ui_8: -245134138279311776
+      windows_ui_9: 7838790403755473973
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

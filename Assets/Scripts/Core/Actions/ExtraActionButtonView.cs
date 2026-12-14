@@ -35,7 +35,7 @@ namespace Desk.Core.Actions
 
         public void SetCastProgress(float normalized)
         {
-            button.interactable = false;
+            button.interactable = true;
             var t = Mathf.Clamp01(normalized);
             ApplyVisual(t, 0.5f + 0.5f * t);
         }
@@ -49,11 +49,14 @@ namespace Desk.Core.Actions
 
         private void ApplyVisual(float fillAmount, float alpha)
         {
-            fillImage.type = Image.Type.Filled;
-            fillImage.fillMethod = Image.FillMethod.Radial360;
-            fillImage.fillOrigin = (int)Image.Origin360.Top;
-            fillImage.fillClockwise = true;
-            fillImage.fillAmount = fillAmount;
+            if (fillImage != iconImage)
+            {
+                fillImage.type = Image.Type.Filled;
+                fillImage.fillMethod = Image.FillMethod.Radial360;
+                fillImage.fillOrigin = (int)Image.Origin360.Top;
+                fillImage.fillClockwise = true;
+                fillImage.fillAmount = fillAmount;
+            }
 
             var color = iconImage.color;
             color.a = alpha;

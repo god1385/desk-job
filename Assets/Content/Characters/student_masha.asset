@@ -15,5 +15,6 @@ MonoBehaviour:
   id: student_masha
   displayName: "\u041C\u0430\u0448\u0430"
   kind: 0
+  role: 0
   rating: 3
-  portrait: {fileID: 0}
+  portrait: {fileID: 5998415460183688345, guid: f39664a9cdf233146b04230e36217214, type: 3}

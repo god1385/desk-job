@@ -1,0 +1,89 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e4b02d3f5c95e7b0d2f6a9c3e5b7d81, type: 3}
+  m_Name: yp-stu-01
+  m_EditorClassIdentifier: Desk.Core.Conflict.ConflictDefinition, Assembly-CSharp
+  id: "YP-STU-01"
+  title: "Нет учебной мотивации"
+  panelType: 0
+  location: {fileID: 0}
+  illustration: {fileID: 0}
+  sfx: {fileID: 0}
+  description: "Ученик приходит в школу ради общения, отказывается выполнять задания и считает предмет пустой тратой времени."
+  urgency: 0
+  isOneShot: 1
+  campaignWeek: 0
+  choices:
+  - label: "Обсудить ситуацию с учеником наедине, выслушать его причины и договориться о ближайшем шаге"
+    consequences:
+    - target: 0
+      value: 1
+    - target: 3
+      value: -1
+    helper:
+      required: 0
+      kind: 1
+      role: 0
+      minRating: 1
+  - label: "Спокойно обозначить единое правило для класса и предложить ученику выполнить короткий обязательный минимум"
+    consequences:
+    - target: 0
+      value: -1
+    - target: 2
+      value: 1
+    helper:
+      required: 0
+      kind: 1
+      role: 0
+      minRating: 1
+  - label: "Подключить классного руководителя или семью и вместе согласовать поддержку и ответственность ученика"
+    consequences:
+    - target: 0
+      value: 1
+    - target: 4
+      value: 1
+    - target: 3
+      value: -1
+    helper:
+      required: 0
+      kind: 1
+      role: 0
+      minRating: 1
+  - label: "Зафиксировать эпизод и перенести разбор на плановую встречу, сохранив урок и личные границы"
+    consequences:
+    - target: 0
+      value: -1
+    - target: 3
+      value: 1
+    helper:
+      required: 0
+      kind: 1
+      role: 0
+      minRating: 1
+  subject: 0
+  participantType: 0
+  requiredRating: 2
+  failureConsequences: []
+  neutralConsequences: []
+  successConsequences: []
+  spawn:
+    useAppearanceConditions: 0
+    days: 31
+    timeFrom:
+      hour: 8
+      minute: 30
+    timeTo:
+      hour: 17
+      minute: 0
+    weight: 1
+    useConditionAppearChance: 0
+    cycleAppearChance: 1

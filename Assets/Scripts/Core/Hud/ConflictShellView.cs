@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Desk.Common.Ui;
 using Desk.Core.Conflict;
 using UniRx;
 using UnityEngine;
@@ -21,7 +22,7 @@ namespace Desk.Core.Hud
         [SerializeField] private TextMeshProUGUI standardLocationText;
         [SerializeField] private TextMeshProUGUI standardDescriptionText;
         [SerializeField] private Image standardIllustrationImage;
-        [SerializeField] private Transform choicesRoot;
+        [SerializeField] private RectTransform choicesRoot;
         [SerializeField] private ConflictChoiceButtonView choiceButtonPrefab;
 
         [Header("Participant panel")]
@@ -38,6 +39,7 @@ namespace Desk.Core.Hud
         private readonly Subject<string> _participantSelected = new();
         private readonly Subject<Unit> _declined = new();
         private readonly Subject<Unit> _closed = new();
+        private readonly List<ConflictChoiceButtonView> _spawnedChoices = new();
 
         public IObservable<int> ChoiceClicked => _choiceClicked;
         public IObservable<string> ParticipantSelected => _participantSelected;
@@ -61,20 +63,23 @@ namespace Desk.Core.Hud
             root.SetActive(true);
             standardRoot.SetActive(true);
             participantRoot.SetActive(false);
+            WindowPresentation.PlayIn(root.transform);
 
             standardTitleText.text = title;
             standardLocationText.text = location;
             standardDescriptionText.text = description;
             SetIllustration(standardIllustrationImage, illustration);
 
+            transform.SetAsLastSibling();
             ClearChoices();
             for (var i = 0; i < choices.Count; i++)
             {
                 var index = i;
                 var choice = Instantiate(choiceButtonPrefab, choicesRoot);
                 choice.gameObject.SetActive(true);
-                choice.Bind(choices[i].Label, choices[i].EffectText);
-                choice.Clicked.Subscribe(_ => _choiceClicked.OnNext(index)).AddTo(choice);
+                choice.Bind(choices[i].Label, choices[i].EffectText, choices[i].IsAvailable);
+                choice.SetClickHandler(() => _choiceClicked.OnNext(index));
+                _spawnedChoices.Add(choice);
             }
         }
 
@@ -88,12 +93,14 @@ namespace Desk.Core.Hud
             root.SetActive(true);
             standardRoot.SetActive(false);
             participantRoot.SetActive(true);
+            WindowPresentation.PlayIn(root.transform);
 
             participantTitleText.text = title;
             participantLocationText.text = location;
             participantDescriptionText.text = description;
             SetIllustration(participantIllustrationImage, illustration);
 
+            transform.SetAsLastSibling();
             ClearCards();
             for (var i = 0; i < cards.Count; i++)
             {
@@ -110,6 +117,7 @@ namespace Desk.Core.Hud
 
         public void Hide()
         {
+            WindowPresentation.Reset(root.transform);
             ClearChoices();
             ClearCards();
             standardRoot.SetActive(false);
@@ -125,6 +133,7 @@ namespace Desk.Core.Hud
 
         private void ClearChoices()
         {
+            _spawnedChoices.Clear();
             for (var i = choicesRoot.childCount - 1; i >= 0; i--)
             {
                 var child = choicesRoot.GetChild(i);

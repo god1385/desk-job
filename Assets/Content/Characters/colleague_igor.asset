@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: colleague_igor
   m_EditorClassIdentifier: Assembly-CSharp::Desk.Core.Characters.CharacterDefinition
   id: colleague_igor
-  displayName: Игорь Степанович
+  displayName: "\u0418\u0433\u043E\u0440\u044C \u0421\u0442\u0435\u043F\u0430\u043D\u043E\u0432\u0438\u0447"
   kind: 1
+  role: 0
   rating: 2
-  portrait: {fileID: 0}
+  portrait: {fileID: 5677992300608878484, guid: f39664a9cdf233146b04230e36217214, type: 3}

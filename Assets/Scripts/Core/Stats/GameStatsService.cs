@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UniRx;
 
 namespace Desk.Core.Stats
@@ -7,50 +8,108 @@ namespace Desk.Core.Stats
     {
         private readonly GameLoop.GameLoopConfig _config;
         private readonly PlayerStatState _state;
-        private readonly ReactiveProperty<int> _students = new();
-        private readonly ReactiveProperty<int> _colleagues = new();
-        private readonly ReactiveProperty<int> _administration = new();
+        private readonly ReputationPenaltyTracker _penalties;
+        private readonly ReactiveProperty<int>[] _reputation;
         private readonly ReactiveProperty<int> _health = new();
         private readonly ReactiveProperty<int> _dayScore = new();
         private readonly ReactiveProperty<int> _weekScore = new();
+        private readonly ReactiveProperty<int> _weekPenalty = new();
+        private readonly ReactiveProperty<int> _weekRating = new();
+        private readonly ReactiveProperty<int> _readinessLevel = new();
+        private readonly int[] _weekStartReputation = new int[ReputationFactions.Count];
+        private readonly int[] _dayStartReputation = new int[ReputationFactions.Count];
+        private int _dayStartHealth;
 
-        private bool _studentsHitZero;
-        private bool _colleaguesHitZero;
-        private bool _administrationHitZero;
+        private bool _dayOpen;
+        private int _readinessSampleSum;
+        private int _readinessSampleCount;
+        private int _publishBatchDepth;
 
         public GameStatsService(GameLoop.GameLoopConfig config)
         {
             _config = config;
             _state = new PlayerStatState(config.MondayReputationSeed, config.StartingHealth);
+            _penalties = new ReputationPenaltyTracker(
+                config.FirstZeroWeekPenalty,
+                config.RepeatBelowZeroWeekPenalty,
+                config.BelowZeroHealthLoss);
+            _reputation = new ReactiveProperty<int>[ReputationFactions.Count];
+            for (var i = 0; i < _reputation.Length; i++)
+                _reputation[i] = new ReactiveProperty<int>();
+
             PublishAll();
         }
 
         public int MaxHealth => _config.MaxHealth;
         public int MaxReputation => _config.MaxReputation;
-        public IReadOnlyReactiveProperty<int> Students => _students;
-        public IReadOnlyReactiveProperty<int> Colleagues => _colleagues;
-        public IReadOnlyReactiveProperty<int> Administration => _administration;
+        public bool IsExhausted => _state.Health <= 0;
+        public IReadOnlyReactiveProperty<int> Students => Reputation(ReputationFaction.Students);
+        public IReadOnlyReactiveProperty<int> Colleagues => Reputation(ReputationFaction.Colleagues);
+        public IReadOnlyReactiveProperty<int> Parents => Reputation(ReputationFaction.Parents);
+        public IReadOnlyReactiveProperty<int> Administration => Reputation(ReputationFaction.Administration);
+        public IReadOnlyReactiveProperty<int> Partners => Reputation(ReputationFaction.Partners);
         public IReadOnlyReactiveProperty<int> Health => _health;
         public IReadOnlyReactiveProperty<int> DayScore => _dayScore;
         public IReadOnlyReactiveProperty<int> WeekScore => _weekScore;
+        public IReadOnlyReactiveProperty<int> WeekPenalty => _weekPenalty;
+        public IReadOnlyReactiveProperty<int> WeekRating => _weekRating;
+        public IReadOnlyReactiveProperty<int> ReadinessLevel => _readinessLevel;
         public IMutableStatState MutableState => _state;
+
+        public IReadOnlyReactiveProperty<int> Reputation(ReputationFaction faction) =>
+            _reputation[(int)faction];
 
         public void ResetForMonday()
         {
-            _state.SetReputation(ReputationFaction.Students, _config.MondayReputationSeed);
-            _state.SetReputation(ReputationFaction.Colleagues, _config.MondayReputationSeed);
-            _state.SetReputation(ReputationFaction.Administration, _config.MondayReputationSeed);
+            for (var i = 0; i < ReputationFactions.DisplayOrder.Length; i++)
+                _state.SetReputation(ReputationFactions.DisplayOrder[i], _config.MondayReputationSeed);
+
             _state.Health = _config.StartingHealth;
             _dayScore.Value = 0;
             _weekScore.Value = 0;
-            ClearZeroFlags();
+            _weekPenalty.Value = 0;
+            _dayOpen = false;
+            _penalties.ResetCampaign();
+            CaptureWeekBaseline();
             PublishAll();
         }
 
-        public void BeginDay()
+        /// <summary>
+        /// Starts the next campaign week: weekly score resets, reputation and health carry over.
+        /// </summary>
+        public void StartNextCampaignWeek()
         {
             _dayScore.Value = 0;
-            ClearZeroFlags();
+            _weekScore.Value = 0;
+            _weekPenalty.Value = 0;
+            _dayOpen = false;
+            CaptureWeekBaseline();
+            PublishAll();
+        }
+
+        public int ReputationDelta(ReputationFaction faction) =>
+            _state.GetReputation(faction) - _weekStartReputation[(int)faction];
+
+        public int DayReputationDelta(ReputationFaction faction) =>
+            _state.GetReputation(faction) - _dayStartReputation[(int)faction];
+
+        public int DayHealthDelta => _state.Health - _dayStartHealth;
+
+        public int AverageReadiness =>
+            _readinessSampleCount == 0
+                ? _readinessLevel.Value
+                : (int)Math.Round(_readinessSampleSum / (double)_readinessSampleCount, MidpointRounding.AwayFromZero);
+
+        public void BeginDay()
+        {
+            _dayOpen = true;
+            _dayStartHealth = _state.Health;
+            for (var i = 0; i < ReputationFactions.DisplayOrder.Length; i++)
+            {
+                var faction = ReputationFactions.DisplayOrder[i];
+                _dayStartReputation[(int)faction] = _state.GetReputation(faction);
+            }
+
             PublishAll();
         }
 
@@ -62,11 +121,23 @@ namespace Desk.Core.Stats
                 return;
             }
 
-            ApplyReputationChange(ToFaction(delta.Target), delta.Value);
+            ApplyReputationChange(SubjectMapping.ToFaction(delta.Target), delta.Value);
         }
+
+        public IReadOnlyList<StatDelta> PreviewConflictConsequences(IReadOnlyList<StatDelta> written) =>
+            WalkConflict(written, false);
+
+        public IReadOnlyList<StatDelta> ApplyConflictConsequences(IReadOnlyList<StatDelta> written) =>
+            WalkConflict(written, true);
 
         public void ApplyReputation(ReputationFaction faction, int delta) =>
             ApplyReputationChange(faction, delta);
+
+        private int ScaleExhaustedPositive(int value)
+        {
+            var divisor = Math.Max(1, _config.ExhaustedPositiveEffectDivisor);
+            return Math.Max(1, (value + divisor - 1) / divisor);
+        }
 
         public void ApplyHealth(int delta)
         {
@@ -76,109 +147,188 @@ namespace Desk.Core.Stats
 
         public int FinalizeDayScore()
         {
-            var score =
-                _config.ScorePerReputationPoint * Math.Max(0, _state.GetReputation(ReputationFaction.Students)) +
-                _config.ScorePerReputationPoint * Math.Max(0, _state.GetReputation(ReputationFaction.Colleagues)) +
-                _config.ScorePerReputationPoint * Math.Max(0, _state.GetReputation(ReputationFaction.Administration)) +
-                _config.ScorePerHealthPoint * Math.Max(0, _state.Health);
-
-            score += _dayScore.Value;
+            var score = ComputeBaseScore();
+            _dayOpen = false;
             _weekScore.Value += score;
             _dayScore.Value = score;
             PublishAll();
+            _readinessSampleSum += _readinessLevel.Value;
+            _readinessSampleCount++;
             return score;
+        }
+
+        private List<StatDelta> WalkConflict(IReadOnlyList<StatDelta> written, bool apply)
+        {
+            var reputation = CopyReputation();
+            var health = _state.Health;
+            var firstZero = new bool[ReputationFactions.Count];
+            var stuck = new bool[ReputationFactions.Count];
+            _penalties.CopyFlags(firstZero, stuck);
+
+            var result = new List<StatDelta>(written.Count);
+            var weekPenalty = 0;
+            for (var i = 0; i < written.Count; i++)
+            {
+                var delta = written[i];
+                var value = delta.Value;
+                if (health <= 0 && value > 0)
+                    value = ScaleExhaustedPositive(value);
+
+                if (delta.Target == StatTarget.Health)
+                {
+                    var nextHealth = Math.Clamp(health + value, 0, _config.MaxHealth);
+                    var healthChange = nextHealth - health;
+                    if (healthChange != 0)
+                        result.Add(new StatDelta(StatTarget.Health, healthChange));
+
+                    health = nextHealth;
+                    continue;
+                }
+
+                var faction = SubjectMapping.ToFaction(delta.Target);
+                var current = reputation[(int)faction];
+                var attempted = current + value;
+                var next = Math.Clamp(attempted, _config.MinReputation, _config.MaxReputation);
+                var change = next - current;
+                if (change != 0)
+                    result.Add(new StatDelta(SubjectMapping.ToStatTarget(faction), change));
+
+                reputation[(int)faction] = next;
+
+                var hit = _penalties.Advance(faction, current, attempted, firstZero, stuck);
+                weekPenalty += hit.WeekPenalty;
+                if (hit.HealthLoss == 0)
+                    continue;
+
+                var penalized = Math.Clamp(health - hit.HealthLoss, 0, _config.MaxHealth);
+                var penaltyChange = penalized - health;
+                if (penaltyChange != 0)
+                    result.Add(new StatDelta(StatTarget.Health, penaltyChange));
+
+                health = penalized;
+            }
+
+            if (!apply)
+                return result;
+
+            for (var i = 0; i < ReputationFactions.DisplayOrder.Length; i++)
+            {
+                var faction = ReputationFactions.DisplayOrder[i];
+                _state.SetReputation(faction, reputation[(int)faction]);
+            }
+
+            _state.Health = health;
+            _penalties.RestoreFlags(firstZero, stuck);
+            _weekPenalty.Value += weekPenalty;
+            PublishAll();
+            return result;
         }
 
         private void ApplyReputationChange(ReputationFaction faction, int delta)
         {
             var current = _state.GetReputation(faction);
-            var next = current + delta;
+            var attempted = current + delta;
+            var next = Math.Clamp(attempted, _config.MinReputation, _config.MaxReputation);
+            _state.SetReputation(faction, next);
 
-            if (next > 0)
-            {
-                _state.SetReputation(faction, Math.Min(next, _config.MaxReputation));
-                PublishAll();
-                return;
-            }
-
-            if (current > 0 && next <= 0)
-            {
-                _state.SetReputation(faction, 0);
-                _dayScore.Value -= _config.ReputationZeroPenalty;
-                SetHitZero(faction, true);
-                PublishAll();
-                return;
-            }
-
-            if (GetHitZero(faction) && next < 0)
-            {
-                _dayScore.Value -= _config.ReputationZeroPenalty;
-                _state.Health = Math.Clamp(_state.Health - 1, 0, _config.MaxHealth);
-                _state.SetReputation(faction, 0);
-            }
-            else
-            {
-                _state.SetReputation(faction, 0);
-            }
+            var hit = _penalties.Register(faction, current, attempted);
+            _weekPenalty.Value += hit.WeekPenalty;
+            if (hit.HealthLoss != 0)
+                _state.Health = Math.Clamp(_state.Health - hit.HealthLoss, 0, _config.MaxHealth);
 
             PublishAll();
         }
 
-        private void ClearZeroFlags()
-        {
-            _studentsHitZero = false;
-            _colleaguesHitZero = false;
-            _administrationHitZero = false;
-        }
+        private int ComputeBaseScore() => Score(CopyReputation(), _state.Health);
 
-        private bool GetHitZero(ReputationFaction faction) => faction switch
+        private int[] CopyReputation()
         {
-            ReputationFaction.Students => _studentsHitZero,
-            ReputationFaction.Colleagues => _colleaguesHitZero,
-            ReputationFaction.Administration => _administrationHitZero,
-            _ => false
-        };
-
-        private void SetHitZero(ReputationFaction faction, bool value)
-        {
-            switch (faction)
+            var reputation = new int[ReputationFactions.Count];
+            for (var i = 0; i < ReputationFactions.DisplayOrder.Length; i++)
             {
-                case ReputationFaction.Students:
-                    _studentsHitZero = value;
-                    break;
-                case ReputationFaction.Colleagues:
-                    _colleaguesHitZero = value;
-                    break;
-                case ReputationFaction.Administration:
-                    _administrationHitZero = value;
-                    break;
+                var faction = ReputationFactions.DisplayOrder[i];
+                reputation[(int)faction] = _state.GetReputation(faction);
             }
+
+            return reputation;
         }
 
-        private static ReputationFaction ToFaction(StatTarget target) => target switch
+        private int Score(int[] reputation, int health)
         {
-            StatTarget.Students => ReputationFaction.Students,
-            StatTarget.Colleagues => ReputationFaction.Colleagues,
-            StatTarget.Administration => ReputationFaction.Administration,
-            _ => ReputationFaction.Students
-        };
+            var score = _config.ScorePerHealthPoint * Math.Max(0, health);
+            for (var i = 0; i < ReputationFactions.DisplayOrder.Length; i++)
+            {
+                var value = reputation[(int)ReputationFactions.DisplayOrder[i]];
+                score += _config.ScorePerReputationPoint * Math.Clamp(value, 0, _config.MaxReputation);
+            }
+
+            return score;
+        }
+
+        private void CaptureWeekBaseline()
+        {
+            for (var i = 0; i < ReputationFactions.DisplayOrder.Length; i++)
+            {
+                var faction = ReputationFactions.DisplayOrder[i];
+                _weekStartReputation[(int)faction] = _state.GetReputation(faction);
+            }
+
+            _readinessSampleSum = 0;
+            _readinessSampleCount = 0;
+        }
+
+        private int ComputeWeekRating()
+        {
+            var openDay = _dayOpen ? ComputeBaseScore() : 0;
+            return _weekScore.Value + openDay - _weekPenalty.Value;
+        }
+
+        /// <summary>
+        /// Coalesces PublishAll while many deltas apply in one gameplay step (day-end fails).
+        /// </summary>
+        public void BeginBatch() => _publishBatchDepth++;
+
+        public void EndBatch()
+        {
+            if (_publishBatchDepth <= 0)
+                return;
+
+            _publishBatchDepth--;
+            if (_publishBatchDepth == 0)
+                PublishAll();
+        }
 
         private void PublishAll()
         {
-            _students.Value = _state.GetReputation(ReputationFaction.Students);
-            _colleagues.Value = _state.GetReputation(ReputationFaction.Colleagues);
-            _administration.Value = _state.GetReputation(ReputationFaction.Administration);
+            if (_publishBatchDepth > 0)
+                return;
+
+            for (var i = 0; i < ReputationFactions.DisplayOrder.Length; i++)
+            {
+                var faction = ReputationFactions.DisplayOrder[i];
+                _reputation[(int)faction].Value = _state.GetReputation(faction);
+            }
+
             _health.Value = _state.Health;
+            if (_dayOpen)
+                _dayScore.Value = ComputeBaseScore();
+
+            var rating = ComputeWeekRating();
+            _weekRating.Value = rating;
+            _readinessLevel.Value = (int)ReadinessScale.FromWeekRating(rating);
         }
 
         public void Dispose()
         {
-            _students.Dispose();
-            _colleagues.Dispose();
-            _administration.Dispose();
+            for (var i = 0; i < _reputation.Length; i++)
+                _reputation[i].Dispose();
+
             _health.Dispose();
             _dayScore.Dispose();
             _weekScore.Dispose();
+            _weekPenalty.Dispose();
+            _weekRating.Dispose();
+            _readinessLevel.Dispose();
         }
     }
 }

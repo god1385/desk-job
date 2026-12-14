@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 94a3d7d569a0e0f4491ededf4ab6d9b3, type: 3}
+  m_Name: parent_dmitry
+  m_EditorClassIdentifier: Assembly-CSharp::Desk.Core.Characters.CharacterDefinition
+  id: parent_dmitry
+  displayName: "\u0414\u043C\u0438\u0442\u0440\u0438\u0439 \u041F\u0430\u0432\u043B\u043E\u0432"
+  kind: 2
+  role: 0
+  rating: 1
+  portrait: {fileID: -4123978905977193560, guid: f39664a9cdf233146b04230e36217214, type: 3}

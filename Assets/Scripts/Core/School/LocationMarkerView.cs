@@ -31,14 +31,16 @@ namespace Desk.Core.School
 
             canvasGroup.DOKill();
             canvasGroup.alpha = 0f;
-            canvasGroup.DOFade(1f, 0.2f);
+            canvasGroup.DOFade(1f, 0.2f).SetUpdate(true);
             root.DOKill();
-            root.localScale = Vector3.one * 0.85f;
-            root.DOScale(1f, 0.25f).SetEase(Ease.OutBack);
+            root.localScale = Vector3.one * 0.92f;
+            root.DOScale(Vector3.one, 0.2f).SetEase(Ease.OutCubic).SetUpdate(true);
         }
 
         public void RefreshAt(RectTransform anchor, string title)
         {
+            canvasGroup.DOKill();
+            root.DOKill();
             ApplyContent(anchor, title);
             root.gameObject.SetActive(true);
             canvasGroup.alpha = 1f;
@@ -50,6 +52,7 @@ namespace Desk.Core.School
             canvasGroup.DOKill();
             root.DOKill();
             canvasGroup.alpha = 0f;
+            root.localScale = Vector3.one;
             root.gameObject.SetActive(false);
         }
 
@@ -59,10 +62,17 @@ namespace Desk.Core.School
             if (anchor == null)
                 return;
 
+            root.rotation = Quaternion.identity;
             root.position = anchor.position;
-            root.rotation = anchor.rotation;
+            var tail = root.pivot.y <= 0.05f ? root.rect.height * 0.08f : 0f;
+            root.position += new Vector3(0f, tail, 0f);
         }
 
-        private void OnDestroy() => _clicked.Dispose();
+        private void OnDestroy()
+        {
+            canvasGroup.DOKill();
+            root.DOKill();
+            _clicked.Dispose();
+        }
     }
 }

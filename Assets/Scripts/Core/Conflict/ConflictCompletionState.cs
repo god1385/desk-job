@@ -16,5 +16,7 @@ namespace Desk.Core.Conflict
 
             _completedIds.Add(conflictId);
         }
+
+        public void Clear() => _completedIds.Clear();
     }
 }

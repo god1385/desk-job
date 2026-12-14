@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: colleague_marina
   m_EditorClassIdentifier: Assembly-CSharp::Desk.Core.Characters.CharacterDefinition
   id: colleague_marina
-  displayName: Марина Викторовна
+  displayName: "\u041C\u0430\u0440\u0438\u043D\u0430 \u0412\u0438\u043A\u0442\u043E\u0440\u043E\u0432\u043D\u0430"
   kind: 1
+  role: 3
   rating: 1
-  portrait: {fileID: 0}
+  portrait: {fileID: -7707158530380771075, guid: f39664a9cdf233146b04230e36217214, type: 3}

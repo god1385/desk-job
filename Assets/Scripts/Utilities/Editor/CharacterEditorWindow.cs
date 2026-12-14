@@ -64,7 +64,9 @@ namespace Desk.Utilities.Editor
                 {
                     var label = string.IsNullOrWhiteSpace(character.DisplayName)
                         ? character.name
-                        : $"{character.DisplayName} ({character.Kind})";
+                        : character.Role == CharacterRole.None
+                            ? $"{character.DisplayName} ({character.Kind})"
+                            : $"{character.DisplayName} ({character.Kind}, {character.Role})";
 
                     var selected = character == _selected;
                     if (GUILayout.Toggle(selected, label, "Button") && !selected)
@@ -92,6 +94,9 @@ namespace Desk.Utilities.Editor
                 EditorGUILayout.PropertyField(_serialized.FindProperty("id"));
                 EditorGUILayout.PropertyField(_serialized.FindProperty("displayName"));
                 EditorGUILayout.PropertyField(_serialized.FindProperty("kind"));
+                EditorGUILayout.PropertyField(
+                    _serialized.FindProperty("role"),
+                    new GUIContent("Role", "Тег для кейсов «Требует участия»: психолог, завуч, методобъединение…"));
                 EditorGUILayout.PropertyField(_serialized.FindProperty("rating"));
                 EditorGUILayout.PropertyField(_serialized.FindProperty("portrait"));
                 EditorGUILayout.EndScrollView();

@@ -2,9 +2,7 @@ namespace Desk.Core.Stats
 {
     public class PlayerStatState : IMutableStatState
     {
-        private int _students;
-        private int _colleagues;
-        private int _administration;
+        private readonly int[] _reputation = new int[ReputationFactions.Count];
         private int _health;
 
         public int Health
@@ -15,53 +13,27 @@ namespace Desk.Core.Stats
 
         public PlayerStatState(int reputationSeed, int health)
         {
-            _students = reputationSeed;
-            _colleagues = reputationSeed;
-            _administration = reputationSeed;
+            for (var i = 0; i < _reputation.Length; i++)
+                _reputation[i] = reputationSeed;
+
             _health = health;
         }
 
-        public int GetReputation(ReputationFaction faction) => faction switch
-        {
-            ReputationFaction.Students => _students,
-            ReputationFaction.Colleagues => _colleagues,
-            ReputationFaction.Administration => _administration,
-            _ => 0
-        };
+        public int GetReputation(ReputationFaction faction) => _reputation[(int)faction];
 
-        public void SetReputation(ReputationFaction faction, int value)
-        {
-            switch (faction)
-            {
-                case ReputationFaction.Students:
-                    _students = value;
-                    break;
-                case ReputationFaction.Colleagues:
-                    _colleagues = value;
-                    break;
-                case ReputationFaction.Administration:
-                    _administration = value;
-                    break;
-            }
-        }
+        public void SetReputation(ReputationFaction faction, int value) =>
+            _reputation[(int)faction] = value;
 
         public void Apply(StatDelta delta)
         {
-            switch (delta.Target)
+            if (delta.Target == StatTarget.Health)
             {
-                case StatTarget.Students:
-                    _students += delta.Value;
-                    break;
-                case StatTarget.Colleagues:
-                    _colleagues += delta.Value;
-                    break;
-                case StatTarget.Administration:
-                    _administration += delta.Value;
-                    break;
-                case StatTarget.Health:
-                    _health += delta.Value;
-                    break;
+                _health += delta.Value;
+                return;
             }
+
+            var faction = SubjectMapping.ToFaction(delta.Target);
+            _reputation[(int)faction] += delta.Value;
         }
     }
 }

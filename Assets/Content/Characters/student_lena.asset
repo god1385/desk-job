@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: student_lena
   m_EditorClassIdentifier: Assembly-CSharp::Desk.Core.Characters.CharacterDefinition
   id: student_lena
-  displayName: Лена
+  displayName: "\u041B\u0435\u043D\u0430"
   kind: 0
+  role: 0
   rating: 2
-  portrait: {fileID: 0}
+  portrait: {fileID: -41617047591501508, guid: f39664a9cdf233146b04230e36217214, type: 3}

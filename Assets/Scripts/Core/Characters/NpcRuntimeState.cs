@@ -23,5 +23,10 @@ namespace Desk.Core.Characters
 
             Rating = (ParticipantRating)((int)Rating + 1);
         }
+
+        /// <summary>
+        /// Restores rating to the character asset seed. Used when a new campaign starts.
+        /// </summary>
+        public void ResetRating() => Rating = Definition.Rating;
     }
 }

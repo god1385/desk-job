@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e4b02d3f5c95e7b0d2f6a9c3e5b7d81, type: 3}
   m_Name: test_cheating
   m_EditorClassIdentifier: Desk.Core.Conflict.ConflictDefinition, Assembly-CSharp
-  id: test_cheating
+  id: "test_cheating"
   title: "Списывание на самостоятельной"
   panelType: 1
   location: {fileID: 11400000, guid: a2d3f5c95e7b0d2f6a9c3e5b7d8191c2, type: 2}
@@ -20,8 +20,10 @@ MonoBehaviour:
   sfx: {fileID: 0}
   description: "Ученик пытается списать. Нужно отправить подходящего коллегу."
   urgency: 1
+  campaignWeek: 0
   isOneShot: 1
   choices: []
+  subject: 0
   participantType: 2
   requiredRating: 2
   failureConsequences:

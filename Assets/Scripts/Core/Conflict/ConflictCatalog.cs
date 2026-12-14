@@ -17,11 +17,19 @@ namespace Desk.Core.Conflict
                 if (conflict == null)
                     continue;
 
-                _conflicts.Add(conflict);
-
                 if (string.IsNullOrWhiteSpace(conflict.Id))
+                {
+                    Debug.LogWarning("ConflictCatalog skipped asset with empty Id.");
                     continue;
+                }
 
+                if (_byId.ContainsKey(conflict.Id))
+                {
+                    Debug.LogWarning($"ConflictCatalog duplicate Id '{conflict.Id}' — keeping first.");
+                    continue;
+                }
+
+                _conflicts.Add(conflict);
                 _byId[conflict.Id] = conflict;
             }
         }

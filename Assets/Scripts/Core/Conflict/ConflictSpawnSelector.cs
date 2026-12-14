@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -19,26 +20,38 @@ namespace Desk.Core.Conflict
             _random = seed.HasValue ? new System.Random(seed.Value) : new System.Random();
         }
 
-        public ConflictDefinition Select(SchoolWeekDay day, GameTimeOfDay time)
+        /// <summary>
+        /// Picks the next conflict from the whole case bank. One school week does not split cases by campaign week.
+        /// </summary>
+        public ConflictDefinition Select(
+            SchoolWeekDay day,
+            GameTimeOfDay time,
+            int campaignWeek,
+            Func<ConflictDefinition, bool> accept)
         {
-            var conditioned = CollectConditioned(day, time);
+            _ = campaignWeek;
+            var conditioned = CollectConditioned(day, time, accept);
             if (conditioned.Count > 0)
                 return PickWeighted(conditioned);
 
-            return PickFromChancePool();
+            return PickFromChancePool(accept);
         }
 
-        private bool IsAvailable(ConflictDefinition conflict) =>
-            !conflict.IsOneShot || !_completionState.IsCompleted(conflict.Id);
+        private bool IsAvailable(ConflictDefinition conflict, Func<ConflictDefinition, bool> accept) =>
+            accept(conflict) &&
+            (!conflict.IsOneShot || !_completionState.IsCompleted(conflict.Id));
 
-        private List<(ConflictDefinition conflict, float weight)> CollectConditioned(SchoolWeekDay day, GameTimeOfDay time)
+        private List<(ConflictDefinition conflict, float weight)> CollectConditioned(
+            SchoolWeekDay day,
+            GameTimeOfDay time,
+            Func<ConflictDefinition, bool> accept)
         {
             var result = new List<(ConflictDefinition, float)>();
 
             for (var i = 0; i < _catalog.All.Count; i++)
             {
                 var conflict = _catalog.All[i];
-                if (!IsAvailable(conflict))
+                if (!IsAvailable(conflict, accept))
                     continue;
 
                 var spawn = conflict.Spawn;
@@ -61,14 +74,14 @@ namespace Desk.Core.Conflict
             return result;
         }
 
-        private ConflictDefinition PickFromChancePool()
+        private ConflictDefinition PickFromChancePool(Func<ConflictDefinition, bool> accept)
         {
             var candidates = new List<ConflictDefinition>();
 
             for (var i = 0; i < _catalog.All.Count; i++)
             {
                 var conflict = _catalog.All[i];
-                if (!IsAvailable(conflict))
+                if (!IsAvailable(conflict, accept))
                     continue;
 
                 if (conflict.Spawn.UseAppearanceConditions)

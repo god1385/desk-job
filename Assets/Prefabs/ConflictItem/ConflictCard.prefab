@@ -32,10 +32,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 529420291379968840}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -0.13922, y: 18.316}
-  m_SizeDelta: {x: 140, y: 140}
+  m_AnchorMin: {x: 0.040000003, y: 0.33462873}
+  m_AnchorMax: {x: 0.4266667, y: 0.9831138}
+  m_AnchoredPosition: {x: 0.5392761, y: 0.7008972}
+  m_SizeDelta: {x: 0.9216, y: 0.23519993}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5794527446031715404
 CanvasRenderer:
@@ -65,9 +65,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 8947346508609665165, guid: b819db61227436a42b5f65363f84a953, type: 3}
+  m_Sprite: {fileID: -2039265314387523761, guid: f39664a9cdf233146b04230e36217214, type: 3}
   m_Type: 0
-  m_PreserveAspect: 0
+  m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1
@@ -141,9 +141,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -2533796989291697397, guid: b819db61227436a42b5f65363f84a953, type: 3}
+  m_Sprite: {fileID: 6448804545912280881, guid: dcbda70a62c7b2049aff6e161a5daa74, type: 3}
   m_Type: 0
-  m_PreserveAspect: 0
+  m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1
@@ -166,8 +166,8 @@ MonoBehaviour:
   m_IgnoreLayout: 0
   m_MinWidth: -1
   m_MinHeight: -1
-  m_PreferredWidth: 20
-  m_PreferredHeight: 20
+  m_PreferredWidth: 72.1
+  m_PreferredHeight: 30
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
@@ -237,9 +237,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -2533796989291697397, guid: b819db61227436a42b5f65363f84a953, type: 3}
+  m_Sprite: {fileID: 6448804545912280881, guid: dcbda70a62c7b2049aff6e161a5daa74, type: 3}
   m_Type: 0
-  m_PreserveAspect: 0
+  m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1
@@ -262,8 +262,8 @@ MonoBehaviour:
   m_IgnoreLayout: 0
   m_MinWidth: -1
   m_MinHeight: -1
-  m_PreferredWidth: 20
-  m_PreferredHeight: 20
+  m_PreferredWidth: 72.1
+  m_PreferredHeight: 30
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
@@ -341,7 +341,7 @@ MonoBehaviour:
   m_MinWidth: -1
   m_MinHeight: -1
   m_PreferredWidth: 255.7
-  m_PreferredHeight: 284.4
+  m_PreferredHeight: 292.49
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
@@ -380,10 +380,10 @@ RectTransform:
   - {fileID: 7486871783206684609}
   m_Father: {fileID: 529420291379968840}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.15400001, y: 0.14}
-  m_AnchorMax: {x: 0.837, y: 0.34}
-  m_AnchoredPosition: {x: 0.2999878, y: 1.2984}
-  m_SizeDelta: {x: -0.6, y: -22.9741}
+  m_AnchorMin: {x: 0.4266667, y: 0.33462873}
+  m_AnchorMax: {x: 0.94, y: 0.6283713}
+  m_AnchoredPosition: {x: 0.80706024, y: 0.36270142}
+  m_SizeDelta: {x: -0.38599992, y: -0.049900055}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2308360110996330938
 CanvasRenderer:
@@ -411,7 +411,7 @@ MonoBehaviour:
     m_Top: 0
     m_Bottom: 0
   m_ChildAlignment: 3
-  m_Spacing: 20
+  m_Spacing: 1.2
   m_ChildForceExpandWidth: 0
   m_ChildForceExpandHeight: 0
   m_ChildControlWidth: 1
@@ -451,10 +451,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 529420291379968840}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.076000005, y: 0.066}
-  m_AnchorMax: {x: 0.91600007, y: 0.18900001}
-  m_AnchoredPosition: {x: 0.14935303, y: -0.8710022}
-  m_SizeDelta: {x: 0, y: -1}
+  m_AnchorMin: {x: 0.06666666, y: 0.033670463}
+  m_AnchorMax: {x: 0.94, y: 0.33462873}
+  m_AnchoredPosition: {x: -0.5, y: 0.40759277}
+  m_SizeDelta: {x: 1, y: 0.35769987}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6104829173648291053
 CanvasRenderer:
@@ -484,7 +484,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Effect
+  m_text: "+1 \u0430\u0434\u043C\u0438\u043D"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 0f503fd6277306c4889ebd03d92c9693, type: 2}
   m_sharedMaterial: {fileID: -6614176520703257732, guid: 0f503fd6277306c4889ebd03d92c9693, type: 2}
@@ -493,8 +493,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4278190080
-  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -511,12 +511,12 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 24
+  m_fontSize: 25.1
   m_fontSizeBase: 22
   m_fontWeight: 400
   m_enableAutoSizing: 1
-  m_fontSizeMin: 12
-  m_fontSizeMax: 24
+  m_fontSizeMin: 6.3
+  m_fontSizeMax: 25.1
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
@@ -530,7 +530,7 @@ MonoBehaviour:
   m_charWidthMaxAdj: 0
   m_TextWrappingMode: 1
   m_wordWrappingRatios: 0.4
-  m_overflowMode: 0
+  m_overflowMode: 1
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
@@ -588,10 +588,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 529420291379968840}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.11100001, y: 0.81451625}
-  m_AnchorMax: {x: 0.88400006, y: 0.96500003}
-  m_AnchoredPosition: {x: 0.5, y: -0.41619873}
-  m_SizeDelta: {x: 3, y: 1.4326}
+  m_AnchorMin: {x: 0.46265244, y: 0.6283713}
+  m_AnchorMax: {x: 0.94, y: 0.9623713}
+  m_AnchoredPosition: {x: 0.30722046, y: 0.10600281}
+  m_SizeDelta: {x: -0.61450005, y: -0.5080004}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8138241963565624494
 CanvasRenderer:
@@ -621,7 +621,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: John
+  m_text: "\u041C\u0430\u0442\u0432\u0435\u0439"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 0f503fd6277306c4889ebd03d92c9693, type: 2}
   m_sharedMaterial: {fileID: -6614176520703257732, guid: 0f503fd6277306c4889ebd03d92c9693, type: 2}
@@ -630,8 +630,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4278190080
-  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -648,11 +648,11 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 44.2
+  m_fontSize: 25.15
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
-  m_fontSizeMin: 18
+  m_fontSizeMin: 0.1
   m_fontSizeMax: 72
   m_fontStyle: 0
   m_HorizontalAlignment: 2
@@ -667,7 +667,7 @@ MonoBehaviour:
   m_charWidthMaxAdj: 0
   m_TextWrappingMode: 1
   m_wordWrappingRatios: 0.4
-  m_overflowMode: 0
+  m_overflowMode: 1
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
@@ -687,7 +687,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: -0.34814453, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -763,7 +763,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -117115982541446281, guid: b819db61227436a42b5f65363f84a953, type: 3}
+  m_Sprite: {fileID: 5516120088845535854, guid: d12bcfbab62019046a41632cc8cad779, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -883,9 +883,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -2533796989291697397, guid: b819db61227436a42b5f65363f84a953, type: 3}
+  m_Sprite: {fileID: 6448804545912280881, guid: dcbda70a62c7b2049aff6e161a5daa74, type: 3}
   m_Type: 0
-  m_PreserveAspect: 0
+  m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1
@@ -908,8 +908,8 @@ MonoBehaviour:
   m_IgnoreLayout: 0
   m_MinWidth: -1
   m_MinHeight: -1
-  m_PreferredWidth: 20
-  m_PreferredHeight: 20
+  m_PreferredWidth: 72.1
+  m_PreferredHeight: 30
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1

@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: student_petya
   m_EditorClassIdentifier: Assembly-CSharp::Desk.Core.Characters.CharacterDefinition
   id: student_petya
-  displayName: Петя
+  displayName: "\u041F\u0435\u0442\u044F"
   kind: 0
+  role: 0
   rating: 1
-  portrait: {fileID: 0}
+  portrait: {fileID: -6844062942030467270, guid: f39664a9cdf233146b04230e36217214, type: 3}

@@ -15,5 +15,6 @@ MonoBehaviour:
   id: colleague_sergey
   displayName: "\u0421\u0435\u0440\u0433\u0435\u0439 \u0418\u0432\u0430\u043D\u043E\u0432\u0438\u0447"
   kind: 1
+  role: 0
   rating: 3
-  portrait: {fileID: 0}
+  portrait: {fileID: 4895436701630391873, guid: f39664a9cdf233146b04230e36217214, type: 3}

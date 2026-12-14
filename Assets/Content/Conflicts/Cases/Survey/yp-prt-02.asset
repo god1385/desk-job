@@ -1,0 +1,89 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e4b02d3f5c95e7b0d2f6a9c3e5b7d81, type: 3}
+  m_Name: yp-prt-02
+  m_EditorClassIdentifier: Desk.Core.Conflict.ConflictDefinition, Assembly-CSharp
+  id: "YP-PRT-02"
+  title: "Несогласованные действия"
+  panelType: 0
+  location: {fileID: 0}
+  illustration: {fileID: 0}
+  sfx: {fileID: 0}
+  description: "Партнёр действует без согласования с вами, но претензии за результат предъявляют педагогу."
+  urgency: 0
+  isOneShot: 1
+  campaignWeek: 0
+  choices:
+  - label: "Связаться с партнёром и согласовать новый план, ответственных и подтверждение сроков"
+    consequences:
+    - target: 5
+      value: 1
+    - target: 3
+      value: -1
+    helper:
+      required: 0
+      kind: 1
+      role: 0
+      minRating: 1
+  - label: "Зафиксировать договорённости письменно и сообщить администрации о рисках для программы"
+    consequences:
+    - target: 5
+      value: -1
+    - target: 2
+      value: 1
+    helper:
+      required: 0
+      kind: 1
+      role: 0
+      minRating: 1
+  - label: "Предложить запасной формат или другого участника, сохранив для учеников основную цель мероприятия"
+    consequences:
+    - target: 0
+      value: 1
+    - target: 5
+      value: -1
+    - target: 3
+      value: -1
+    helper:
+      required: 0
+      kind: 1
+      role: 0
+      minRating: 1
+  - label: "Отказаться от неподтверждённой части проекта и выбрать более надёжный формат сотрудничества"
+    consequences:
+    - target: 5
+      value: -1
+    - target: 3
+      value: 1
+    helper:
+      required: 0
+      kind: 1
+      role: 0
+      minRating: 1
+  subject: 4
+  participantType: 0
+  requiredRating: 2
+  failureConsequences: []
+  neutralConsequences: []
+  successConsequences: []
+  spawn:
+    useAppearanceConditions: 0
+    days: 31
+    timeFrom:
+      hour: 8
+      minute: 30
+    timeTo:
+      hour: 17
+      minute: 0
+    weight: 1
+    useConditionAppearChance: 0
+    cycleAppearChance: 1

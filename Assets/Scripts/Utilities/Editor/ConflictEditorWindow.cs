@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
+using Desk.Core.Characters;
 using Desk.Core.Conflict;
 using Desk.Core.School;
 using Desk.Core.Stats;
@@ -138,16 +139,25 @@ namespace Desk.Utilities.Editor
             EditorGUILayout.PropertyField(
                 _serialized.FindProperty("isOneShot"),
                 new GUIContent("Одноразовый конфликт", "Если пройден — больше не появится."));
+            EditorGUILayout.PropertyField(
+                _serialized.FindProperty("campaignWeek"),
+                new GUIContent("Неделя кампании", "0 = любая; 1 или 2 = только эта неделя банка кейсов."));
             EditorGUILayout.PropertyField(_serialized.FindProperty("description"));
             EditorGUILayout.PropertyField(_serialized.FindProperty("illustration"));
             EditorGUILayout.PropertyField(_serialized.FindProperty("sfx"));
 
             using (new EditorGUILayout.HorizontalScope())
             {
-                EditorGUILayout.PropertyField(_serialized.FindProperty("location"));
+                EditorGUILayout.PropertyField(
+                    _serialized.FindProperty("location"),
+                    new GUIContent("Location", "Можно пустым: точка берётся по субъекту (класс / учительская / …)."));
                 if (GUILayout.Button("New Location", GUILayout.Width(110)))
                     CreateLocationAndAssign();
             }
+
+            EditorGUILayout.PropertyField(
+                _serialized.FindProperty("subject"),
+                new GUIContent("Субъект", "Для Standard-панели: чья это ситуация. Participant берёт субъект из фильтра."));
         }
 
         private void DrawPanelContent()
@@ -164,7 +174,9 @@ namespace Desk.Utilities.Editor
         {
             var choices = _serialized.FindProperty("choices");
             EditorGUILayout.LabelField("Standard Panel — Choices", EditorStyles.boldLabel);
-            EditorGUILayout.HelpBox("Картинка + описание + список кнопок ответов.", MessageType.None);
+            EditorGUILayout.HelpBox(
+                "3–4 кнопки. Любой вариант может требовать участия NPC (роль или субъект).",
+                MessageType.None);
 
             for (var i = 0; i < choices.arraySize; i++)
             {
@@ -187,6 +199,10 @@ namespace Desk.Utilities.Editor
 
                     EditorGUILayout.PropertyField(choice.FindPropertyRelative("label"));
                     EditorGUILayout.PropertyField(choice.FindPropertyRelative("consequences"), true);
+                    EditorGUILayout.PropertyField(
+                        choice.FindPropertyRelative("helper"),
+                        new GUIContent("Требует участия", "Нужен NPC роли/субъекта для этого варианта."),
+                        true);
                 }
             }
 
@@ -196,6 +212,11 @@ namespace Desk.Utilities.Editor
                 var added = choices.GetArrayElementAtIndex(choices.arraySize - 1);
                 added.FindPropertyRelative("label").stringValue = "New choice";
                 added.FindPropertyRelative("consequences").arraySize = 0;
+                var helper = added.FindPropertyRelative("helper");
+                helper.FindPropertyRelative("required").boolValue = false;
+                helper.FindPropertyRelative("role").intValue = 0;
+                helper.FindPropertyRelative("kind").intValue = (int)CharacterKind.Colleague;
+                helper.FindPropertyRelative("minRating").intValue = (int)ParticipantRating.One;
             }
         }
 
@@ -336,13 +357,12 @@ namespace Desk.Utilities.Editor
 
                 using (new EditorGUILayout.VerticalScope("box"))
                 {
-                    var locationName = _selected.Location != null
-                        ? _selected.Location.DisplayName
-                        : "—";
+                    var locationName = _selected.LocationDisplayName;
 
                     EditorGUILayout.LabelField(_selected.Title, EditorStyles.boldLabel);
                     EditorGUILayout.LabelField($"Panel: {_selected.PanelType}");
                     EditorGUILayout.LabelField($"Location: {locationName}");
+                    EditorGUILayout.LabelField($"Week: {FormatCampaignWeek(_selected.CampaignWeek)}");
                     EditorGUILayout.LabelField($"Urgency: {_selected.Urgency} ({_selected.ReactionSeconds:0}s)");
                     EditorGUILayout.LabelField(_selected.IsOneShot ? "One-shot: yes" : "One-shot: no");
                     EditorGUILayout.Space(4);
@@ -391,11 +411,20 @@ namespace Desk.Utilities.Editor
 
         private static string FormatConsequences(ConflictChoice choice)
         {
-            if (choice.Consequences.Count == 0)
-                return "No consequences";
-
-            return string.Join(", ", choice.Consequences.Select(FormatDelta));
+            var effects = choice.Consequences.Count == 0
+                ? "No consequences"
+                : string.Join(", ", choice.Consequences.Select(FormatDelta));
+            return choice.Helper.IsRequired
+                ? $"{effects} · helper: {choice.Helper.DisplayName}"
+                : effects;
         }
+
+        private static string FormatCampaignWeek(int week) => week switch
+        {
+            1 => "1",
+            2 => "2",
+            _ => "any"
+        };
 
         private static string FormatDeltaList(IReadOnlyList<StatDelta> deltas)
         {
@@ -488,12 +517,20 @@ namespace Desk.Utilities.Editor
                 null,
                 "Describe the conflict.",
                 ConflictUrgency.Normal,
-                false,
+                true,
                 ConflictPanelType.Standard);
 
-            asset.GetChoicesMutable().Add(new ConflictChoice());
-            asset.GetChoicesMutable()[0].SetLabel("Option A");
+            var choices = asset.GetChoicesMutable();
+            choices.Clear();
+            for (var i = 0; i < 4; i++)
+            {
+                var choice = new ConflictChoice();
+                choice.SetLabel($"Вариант {i + 1}");
+                choices.Add(choice);
+            }
+
             asset.SetParticipantRules(ConflictParticipantType.Student, ParticipantRating.Two);
+            asset.SetCampaignWeek(1);
             asset.GetSpawnMutable().SetUseAppearanceConditions(false);
             asset.GetSpawnMutable().SetCycleAppearChance(0.5f);
 
@@ -585,12 +622,15 @@ namespace Desk.Utilities.Editor
                 _validationMessages.Add("Description is empty.");
 
             if (_selected.Location == null)
-                _validationMessages.Add("Location is not assigned.");
+                _validationMessages.Add("Location empty: runtime uses subject fallback.");
+
+            if (_selected.CampaignWeek is < 0 or > 2)
+                _validationMessages.Add("Campaign week must be 0 (any), 1 or 2.");
 
             if (_selected.PanelType == ConflictPanelType.Standard)
             {
-                if (_selected.Choices.Count == 0)
-                    _validationMessages.Add("Standard panel: at least one choice is required.");
+                if (_selected.Choices.Count is < 3 or > 4)
+                    _validationMessages.Add("Standard panel: bank cases use 3 or 4 choices.");
 
                 for (var i = 0; i < _selected.Choices.Count; i++)
                 {

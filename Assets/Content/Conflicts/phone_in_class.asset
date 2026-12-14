@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e4b02d3f5c95e7b0d2f6a9c3e5b7d81, type: 3}
   m_Name: phone_in_class
   m_EditorClassIdentifier: Desk.Core.Conflict.ConflictDefinition, Assembly-CSharp
-  id: phone_in_class
+  id: "phone_in_class"
   title: "Телефон на уроке"
   panelType: 0
   location: {fileID: 11400000, guid: a2d3f5c95e7b0d2f6a9c3e5b7d8191c2, type: 2}
@@ -20,6 +20,7 @@ MonoBehaviour:
   sfx: {fileID: 0}
   description: "Ученик сидит в телефоне во время объяснения темы и отвлекает соседей."
   urgency: 0
+  campaignWeek: 0
   isOneShot: 0
   choices:
   - label: "Забрать телефон до конца дня"
@@ -28,10 +29,20 @@ MonoBehaviour:
       value: -1
     - target: 2
       value: 1
+    helper:
+      required: 0
+      kind: 1
+      role: 0
+      minRating: 1
   - label: "Попросить убрать"
     consequences:
     - target: 0
       value: 1
+    helper:
+      required: 0
+      kind: 1
+      role: 0
+      minRating: 1
   - label: "Игнорировать"
     consequences:
     - target: 0
@@ -40,6 +51,12 @@ MonoBehaviour:
       value: -1
     - target: 1
       value: -1
+    helper:
+      required: 0
+      kind: 1
+      role: 0
+      minRating: 1
+  subject: 0
   participantType: 1
   requiredRating: 2
   failureConsequences: []

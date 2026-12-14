@@ -1,3 +1,4 @@
+using Desk.Common.Ui;
 using System;
 using UniRx;
 using UnityEngine;
@@ -23,9 +24,17 @@ namespace Desk.Core.Hud
             exitButton.OnClickAsObservable().Subscribe(_ => _exitClicked.OnNext(Unit.Default)).AddTo(this);
         }
 
-        public void Show() => root.SetActive(true);
+        public void Show()
+        {
+            root.SetActive(true);
+            WindowPresentation.PlayIn(root.transform);
+        }
 
-        public void Hide() => root.SetActive(false);
+        public void Hide()
+        {
+            WindowPresentation.Reset(root.transform);
+            root.SetActive(false);
+        }
 
         private void OnDestroy()
         {

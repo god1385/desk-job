@@ -1,0 +1,76 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e4b02d3f5c95e7b0d2f6a9c3e5b7d81, type: 3}
+  m_Name: prt-09
+  m_EditorClassIdentifier: Desk.Core.Conflict.ConflictDefinition, Assembly-CSharp
+  id: "PRT-09"
+  title: "Медиа-запрос от партнёра о результатах"
+  panelType: 0
+  location: {fileID: 0}
+  illustration: {fileID: 0}
+  sfx: {fileID: 0}
+  description: "Партнёр просит предоставить статистику успеваемости учеников для своего пресс-релиза."
+  urgency: 0
+  isOneShot: 1
+  campaignWeek: 1
+  choices:
+  - label: "Отказать в предоставлении данных учеников"
+    consequences:
+    - target: 2
+      value: 1
+    - target: 5
+      value: -1
+    helper:
+      required: 0
+      kind: 1
+      role: 0
+      minRating: 1
+  - label: "Передать все данные без согласования с администрацией"
+    consequences:
+    - target: 2
+      value: -1
+    - target: 5
+      value: 1
+    helper:
+      required: 0
+      kind: 1
+      role: 0
+      minRating: 1
+  - label: "Предоставить обезличенную обобщённую статистику после согласования"
+    consequences:
+    - target: 5
+      value: 1
+    - target: 3
+      value: -2
+    helper:
+      required: 0
+      kind: 1
+      role: 0
+      minRating: 1
+  subject: 4
+  participantType: 0
+  requiredRating: 2
+  failureConsequences: []
+  neutralConsequences: []
+  successConsequences: []
+  spawn:
+    useAppearanceConditions: 0
+    days: 31
+    timeFrom:
+      hour: 8
+      minute: 30
+    timeTo:
+      hour: 17
+      minute: 0
+    weight: 1
+    useConditionAppearChance: 0
+    cycleAppearChance: 1

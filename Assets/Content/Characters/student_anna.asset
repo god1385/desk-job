@@ -15,5 +15,6 @@ MonoBehaviour:
   id: student_anna
   displayName: "\u0410\u043D\u043D\u0430"
   kind: 0
+  role: 0
   rating: 2
-  portrait: {fileID: 0}
+  portrait: {fileID: -5896987541301816245, guid: f39664a9cdf233146b04230e36217214, type: 3}

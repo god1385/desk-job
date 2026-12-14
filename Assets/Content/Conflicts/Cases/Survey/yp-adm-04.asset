@@ -1,0 +1,89 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e4b02d3f5c95e7b0d2f6a9c3e5b7d81, type: 3}
+  m_Name: yp-adm-04
+  m_EditorClassIdentifier: Desk.Core.Conflict.ConflictDefinition, Assembly-CSharp
+  id: "YP-ADM-04"
+  title: "Срочные поручения"
+  panelType: 0
+  location: {fileID: 0}
+  illustration: {fileID: 0}
+  sfx: {fileID: 0}
+  description: "Вас срочно просят участвовать в конкурсе, хотя вы готовите открытый урок."
+  urgency: 0
+  isOneShot: 1
+  campaignWeek: 0
+  choices:
+  - label: "Попросить короткую встречу, описать влияние ситуации на занятия и предложить реалистичный вариант решения"
+    consequences:
+    - target: 2
+      value: 1
+    - target: 3
+      value: -1
+    helper:
+      required: 0
+      kind: 1
+      role: 0
+      minRating: 1
+  - label: "Направить руководителю письменную просьбу с фактами, сроками и вариантами приоритизации задач"
+    consequences:
+    - target: 2
+      value: -1
+    - target: 1
+      value: 1
+    helper:
+      required: 0
+      kind: 1
+      role: 0
+      minRating: 1
+  - label: "Предложить временный компромисс с коллегами и администрацией, чтобы сохранить учебную цель и учесть ограничения"
+    consequences:
+    - target: 0
+      value: 1
+    - target: 1
+      value: 1
+    - target: 3
+      value: -1
+    helper:
+      required: 0
+      kind: 1
+      role: 0
+      minRating: 1
+  - label: "Обозначить предел доступного времени и попросить снять или перенести одну из задач"
+    consequences:
+    - target: 2
+      value: -1
+    - target: 3
+      value: 1
+    helper:
+      required: 0
+      kind: 1
+      role: 0
+      minRating: 1
+  subject: 2
+  participantType: 0
+  requiredRating: 2
+  failureConsequences: []
+  neutralConsequences: []
+  successConsequences: []
+  spawn:
+    useAppearanceConditions: 0
+    days: 31
+    timeFrom:
+      hour: 8
+      minute: 30
+    timeTo:
+      hour: 17
+      minute: 0
+    weight: 1
+    useConditionAppearChance: 0
+    cycleAppearChance: 1

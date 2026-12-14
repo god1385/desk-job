@@ -12,19 +12,34 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 780b51d985126234d84eaa7136bfaace, type: 3}
   m_Name: GameLoopConfig
   m_EditorClassIdentifier: Assembly-CSharp::Desk.Core.GameLoop.GameLoopConfig
-  baseRealDaySeconds: 240
-  conflictSpawnIntervalGameSeconds: 30
+  baseRealDaySeconds: 180
+  conflictSpawnIntervalGameSeconds: 1800
   startingHealth: 10
   maxHealth: 10
   mondayReputationSeed: 1
+  minReputation: -5
   maxReputation: 5
   scorePerReputationPoint: 10
   scorePerHealthPoint: 10
-  reputationZeroPenalty: 10
+  firstZeroWeekPenalty: 50
+  repeatBelowZeroWeekPenalty: 10
+  belowZeroHealthLoss: 1
+  exhaustedPositiveEffectDivisor: 2
   teaDurationGameMinutes: 10
   gradebookDurationGameMinutes: 10
-  planningDurationGameMinutes: 30
-  actionProgressRealSeconds: 5
-  actionCooldownGameMinutes: 180
+  planningDurationGameMinutes: 10
+  feedbackDurationGameMinutes: 10
+  phoneCallDurationGameMinutes: 10
+  jointEventDurationGameMinutes: 20
+  projectPrepDurationGameMinutes: 20
+  actionProgressRealSeconds: 2
+  extraActionCooldownGameMinutes: 120
+  eveningTokens: 3
+  overnightHealthRecovery: 1
+  lowHealthThreshold: 3
+  fatigueHealthLoss: 1
+  eveningSleepHealth: 2
+  eveningLeisureHealth: 1
   avatarIdleIntervalSeconds: 3
   avatarFrameDurationSeconds: 0.12
+  campaignWeeks: 1

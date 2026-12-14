@@ -1,4 +1,7 @@
+using Desk.Common.Ui;
 using System;
+using System.Collections.Generic;
+using Desk.Core.Stats;
 using UniRx;
 using UnityEngine;
 using UnityEngine.UI;
@@ -11,9 +14,14 @@ namespace Desk.Core.Hud
         [SerializeField] private GameObject root;
         [SerializeField] private TextMeshProUGUI studentsText;
         [SerializeField] private TextMeshProUGUI colleaguesText;
+        [SerializeField] private TextMeshProUGUI parentsText;
         [SerializeField] private TextMeshProUGUI administrationText;
+        [SerializeField] private TextMeshProUGUI partnersText;
         [SerializeField] private TextMeshProUGUI healthText;
         [SerializeField] private TextMeshProUGUI weekScoreText;
+        [SerializeField] private TextMeshProUGUI weekPenaltyText;
+        [SerializeField] private TextMeshProUGUI weekRatingText;
+        [SerializeField] private TextMeshProUGUI readinessText;
         [SerializeField] private Button continueButton;
 
         private readonly Subject<Unit> _continueClicked = new();
@@ -26,17 +34,40 @@ namespace Desk.Core.Hud
             Hide();
         }
 
-        public void Show(int students, int colleagues, int administration, int health, int weekScore)
+        public void Show(
+            IReadOnlyList<string> factionLines,
+            string health,
+            string weekScore,
+            string weekPenalty,
+            string weekRating,
+            string readiness)
         {
             root.SetActive(true);
-            studentsText.text = students.ToString();
-            colleaguesText.text = colleagues.ToString();
-            administrationText.text = administration.ToString();
-            healthText.text = health.ToString();
-            weekScoreText.text = weekScore.ToString();
+            for (var i = 0; i < ReputationFactions.DisplayOrder.Length; i++)
+                FactionText(ReputationFactions.DisplayOrder[i]).text = factionLines[i];
+
+            healthText.text = health;
+            weekScoreText.text = weekScore;
+            weekPenaltyText.text = weekPenalty;
+            weekRatingText.text = weekRating;
+            readinessText.text = readiness;
+            WindowPresentation.PlayIn(root.transform);
         }
 
-        public void Hide() => root.SetActive(false);
+        public void Hide()
+        {
+            WindowPresentation.Reset(root.transform);
+            root.SetActive(false);
+        }
+
+        private TextMeshProUGUI FactionText(ReputationFaction faction) => faction switch
+        {
+            ReputationFaction.Colleagues => colleaguesText,
+            ReputationFaction.Parents => parentsText,
+            ReputationFaction.Administration => administrationText,
+            ReputationFaction.Partners => partnersText,
+            _ => studentsText
+        };
 
         private void OnDestroy() => _continueClicked.Dispose();
     }
